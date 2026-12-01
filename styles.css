@@ -14,6 +14,9 @@
   --rule:   light-dark(#e6e0dc, #2f2829);
   --blood:  light-dark(#a8102a, #e0384f);  /* ban bars */
   --blood2: light-dark(#d97a87, #7d2533);  /* fade end for still-banned bars */
+  --susp:   light-dark(#b8660b, #e8a33d);  /* suspension bars */
+  --susp2:  light-dark(#e6b47a, #7a5420);  /* fade end for still-suspended bars */
+  --hero:   light-dark(#2f7d4f, #5cc08a);  /* hero arrival triangles */
   --hl:     light-dark(#fbeaec, #2b1a1d);  /* pinned-row highlight */
   --set:    light-dark(#b9aeaa, #4a4142);  /* set release rules */
   --today:  light-dark(#1d1516, #efe8e4);
@@ -100,6 +103,7 @@ input[type=search], select {
   padding: 0 10px;
 }
 input[type=search] { width: min(240px, 100%); }
+#pick { max-width: min(300px, 100%); }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blood); }
 
 /* ----- Chart ----- */
@@ -113,6 +117,8 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blood); }
 #chart text { font-family: "Source Sans 3", system-ui, sans-serif; fill: var(--ink); }
 #chart .mute { fill: var(--mute); }
 #chart .llabel { fill: var(--ll); }
+#chart .hlabel { fill: var(--hero); }
+#chart .guide { stroke: var(--ink); stroke-opacity: .45; stroke-dasharray: 4 4; pointer-events: none; }
 #chart .row, #chart .set, #chart .ll { cursor: pointer; }
 
 .legend {
@@ -129,6 +135,10 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blood); }
 .sw-ongoing { background: linear-gradient(90deg, var(--blood), var(--blood2)); }
 .sw-pending { background: repeating-linear-gradient(45deg, var(--blood) 0 3px, transparent 3px 6px); border: 1px solid var(--blood); }
 .sw-set     { background: var(--set); width: 2px; }
+.sw-susp    { background: var(--susp); }
+.mk { font-style: normal; margin-right: 6px; }
+.mk-hero { color: var(--hero); }
+.mk-ll   { color: var(--ll); }
 
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 3px; vertical-align: middle; }
 .p1 { background: var(--p1); }
@@ -158,8 +168,63 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blood); }
   padding: 16px 18px;
   min-height: 64px;
 }
-#detail h3 { margin: 0 0 6px; font-size: 20px; }
+#detail h3 { margin: 0; font-size: 22px; font-family: Cinzel, Georgia, serif; }
 #detail ul { margin: 6px 0 0; padding-left: 18px; }
+#detail details { margin-top: 4px; }
+#detail summary { cursor: pointer; color: var(--mute); font-size: 14px; }
+.dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.dsum { margin: 6px 0 14px; }
+.badge {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.st-banned    { color: var(--blood); }
+.st-suspended { color: var(--susp); }
+.st-legal     { color: var(--hero); }
+.st-pending   { color: var(--mute); }
+.k-b { color: var(--blood); }
+.k-s { color: var(--susp); }
+
+/* Card history: a vertical timeline of dated changes, with "meanwhile" gaps */
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl > li { position: relative; padding-left: 22px; border-left: 2px solid var(--rule); margin-left: 6px; }
+.tl .ev { display: grid; grid-template-columns: 7.5em 1fr; gap: 4px 14px; padding-block: 10px; }
+.tl .ev::before {
+  content: "";
+  position: absolute;
+  left: -7px; top: 15px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+}
+.tl .ev-today::before { background: var(--ink); }
+.tl time { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl hr { border: 0; border-top: 1px dashed var(--rule); margin: 8px 0; }
+.tl .snap { margin-top: 6px; font-size: 14px; }
+.tl .gap { padding-block: 4px 10px; font-size: 14px; color: var(--mute); }
+.tl .gap b { color: var(--ink); }
+.heroes { columns: 16em; column-gap: 20px; font-size: 14px; }
+.heroes li { break-inside: avoid; }
+.ctx { list-style: none; padding-left: 0 !important; }
+.ctx li { display: grid; grid-template-columns: 1.3em 7.5em 1fr; padding: 1px 0; color: var(--ink); }
+.ctx li::before { font-weight: 700; }
+.ctx .c-set::before { content: "│"; color: var(--set); }
+.ctx .c-in::before  { content: "▲"; color: var(--hero); }
+.ctx .c-out::before { content: "◆"; color: var(--ll); }
+.ctx .n { color: var(--mute); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  .tl .ev { grid-template-columns: 1fr; }
+  .tl > li { padding-left: 16px; }
+  .ctx li { grid-template-columns: 1.3em 1fr; }
+  .ctx .n { grid-column: 2; }
+  .ctx li > span:last-child { grid-column: 2; }
+}
 
 /* ----- Change log table ----- */
 table { border-collapse: collapse; width: 100%; font-size: 15px; }

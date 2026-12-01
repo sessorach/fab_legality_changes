@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FaB CC Ban Timeline</title>
-  <meta name="description" content="Every Flesh and Blood Classic Constructed ban and unban on one timeline, against set releases and Living Legend retirements.">
+  <meta name="description" content="Every Flesh and Blood Classic Constructed ban, suspension and unban on one timeline, against set releases, hero arrivals and Living Legend retirements.">
 
   <!-- Fonts: Cinzel echoes the game's display lettering, Source Sans 3 keeps body text readable. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,14 +19,15 @@
   <div class="wrap">
     <h1>Every Classic Constructed ban, on one timeline</h1>
     <p class="lede">
-      Every Flesh and Blood Classic Constructed ban and unban since the first one in March 2021,
-      plotted against booster set releases and Living Legend retirements. Hover or tap a bar
-      for dates, duration and the official announcement.
+      Every Flesh and Blood Classic Constructed ban, suspension and unban since the first one in March 2021,
+      plotted against booster set releases, heroes entering the format and Living Legend retirements.
+      Pick a card to see its full history and what the format looked like at each change.
     </p>
     <div class="kpis">
       <div class="kpi"><b id="k-now">–</b><span>entries banned in CC today</span></div>
       <div class="kpi"><b id="k-total">–</b><span>cards banned at some point</span></div>
       <div class="kpi"><b id="k-long">–</b><span id="k-long-label">longest ban</span></div>
+      <div class="kpi"><b id="k-heroes">–</b><span>heroes legal in CC today</span></div>
       <div class="kpi"><b id="k-ll">–</b><span>heroes and weapons retired to Living Legend</span></div>
     </div>
   </div>
@@ -36,41 +37,45 @@
 <section class="band band-tight">
   <div class="wrap">
     <div class="ctl">
-      <label>Find <input id="q" type="search" placeholder="Card name" autocomplete="off"></label>
+      <label>Card <select id="pick" aria-label="Pick a card to see its history"><option value="">Pick a card…</option></select></label>
+      <label>Filter chart <input id="q" type="search" placeholder="Card name" autocomplete="off"></label>
       <label>Show
         <select id="f">
           <option value="all">All entries</option>
-          <option value="banned">Banned now</option>
-          <option value="unbanned">Unbanned since</option>
+          <option value="banned">Banned or suspended now</option>
+          <option value="legal">Legal again</option>
           <option value="pending">Change pending</option>
+          <option value="susp">Ever suspended</option>
         </select>
       </label>
       <label>Sort
         <select id="s">
           <option value="date">First ban date</option>
-          <option value="dur">Longest ban</option>
+          <option value="dur">Longest restricted</option>
           <option value="name">Name</option>
         </select>
       </label>
-      <label><input id="ll" type="checkbox" checked> Living Legend row</label>
+      <label><input id="ll" type="checkbox" checked> Hero rows</label>
     </div>
 
     <div class="chartbox">
       <div class="scroll">
-        <svg id="chart" role="img" aria-label="Gantt chart of Classic Constructed bans over time"></svg>
+        <svg id="chart" role="img" aria-label="Gantt chart of Classic Constructed bans and suspensions over time"></svg>
       </div>
       <div class="legend">
         <span><i class="sw sw-ended"></i>Banned (ended)</span>
         <span><i class="sw sw-ongoing"></i>Still banned</span>
+        <span><i class="sw sw-susp"></i>Suspended</span>
         <span><i class="sw sw-pending"></i>Announced, not yet in effect</span>
         <span><i class="sw sw-set"></i>Booster set release</span>
-        <span>◆ Living Legend retirement</span>
-        <span><i class="dot p1"></i><i class="dot p2"></i><i class="dot p3"></i> pitch colors banned</span>
+        <span><i class="mk mk-hero">▲</i>Heroes enter CC</span>
+        <span><i class="mk mk-ll">◆</i>Living Legend retirement</span>
+        <span><i class="dot p1"></i><i class="dot p2"></i><i class="dot p3"></i> pitch colors affected</span>
       </div>
     </div>
 
     <!-- Clicking a row pins its full history here. Also driven by the URL hash, e.g. #plunder-run -->
-    <div id="detail"><span class="muted">Tap a bar or card name to pin its details here.</span></div>
+    <div id="detail"><span class="muted">Pick a card above, or tap a bar or card name, to see its full history here.</span></div>
   </div>
 </section>
 
@@ -88,8 +93,8 @@
       Data: official Legend Story Studios Banned &amp; Restricted and Living Legend announcements, via the
       community-maintained <a href="https://github.com/the-fab-cube/flesh-and-blood-cards">fab-cube card database</a>,
       plus any hand-entered overrides in this repo. Dates are effective dates; an asterisk marks a change that
-      hasn't taken effect yet. Pitch-specific bans list only the banned colors. Suspensions that predate a ban
-      (Bloodsheath Skeleta before July 2023) or follow one (Bull's Eye Bracers after September 2023) aren't drawn.
+      hasn't taken effect yet. Pitch-specific changes list only the affected colors. Heroes count as legal from
+      their first printing until their Living Legend date; young heroes and event-only heroes aren't counted.
       <span id="updated"></span>
     </p>
   </div>

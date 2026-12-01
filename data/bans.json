@@ -11,12 +11,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2021-03-26",
      "sa": "2021-03-18",
      "su": "https://fabtcg.com/articles/banned-and-restricted-announcement/",
      "e": null
     }
-   ]
+   ],
+   "r": "2019-10-11"
   },
   {
    "n": "Duskblade",
@@ -25,12 +27,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2021-09-24",
      "sa": "2021-09-21",
      "su": "https://fabtcg.com/articles/banned-and-restricted-announcement-sept21/",
      "e": null
     }
-   ]
+   ],
+   "r": "2021-09-24"
   },
   {
    "n": "Seeds of Agony",
@@ -41,14 +45,26 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2021-09-24",
      "sa": "2021-09-21",
      "su": "https://fabtcg.com/articles/banned-and-restricted-announcement-sept21/",
      "e": "2022-05-02",
      "ea": "2022-04-25",
      "eu": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement/"
+    },
+    {
+     "k": "s",
+     "s": "2022-05-02",
+     "sa": "2022-04-22",
+     "su": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement/",
+     "e": "2022-06-24",
+     "until": "until Chane, Bound by Shadow becomes Living Legend",
+     "ea": "2022-06-24",
+     "eu": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement-june-2022/"
     }
-   ]
+   ],
+   "r": "2021-05-07"
   },
   {
    "n": "Ball Lightning",
@@ -59,12 +75,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2022-01-17",
      "sa": "2022-01-12",
      "su": "https://fabtcg.com/articles/banned-and-restricted-announcement-errata-bulletin/",
      "e": null
     }
-   ]
+   ],
+   "r": "2021-09-24"
   },
   {
    "n": "Plunder Run",
@@ -75,6 +93,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2022-01-17",
      "sa": "2022-01-12",
      "su": "https://fabtcg.com/articles/banned-and-restricted-announcement-errata-bulletin/",
@@ -82,7 +101,29 @@
      "ea": "2026-11-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/"
     }
-   ]
+   ],
+   "r": "2020-03-27"
+  },
+  {
+   "n": "Autumn's Touch",
+   "p": [
+    "1",
+    "2",
+    "3"
+   ],
+   "iv": [
+    {
+     "k": "s",
+     "s": "2022-05-02",
+     "sa": "2022-04-22",
+     "su": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement/",
+     "e": "2022-06-24",
+     "until": "until Bravo, Star of the Show becomes Living Legend",
+     "ea": "2022-06-24",
+     "eu": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement-june-2022/"
+    }
+   ],
+   "r": "2021-09-24"
   },
   {
    "n": "Awakening",
@@ -91,12 +132,40 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2022-05-02",
      "sa": "2022-04-25",
      "su": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement/",
      "e": null
     }
-   ]
+   ],
+   "r": "2021-09-24"
+  },
+  {
+   "n": "Bloodsheath Skeleta",
+   "p": [
+    ""
+   ],
+   "iv": [
+    {
+     "k": "s",
+     "s": "2022-05-02",
+     "sa": "2022-04-22",
+     "su": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement/",
+     "e": "2023-07-07",
+     "until": "until Viserai, Rune Blood becomes Living Legend",
+     "ea": "2023-07-03",
+     "eu": "https://fabtcg.com/articles/scheduled-banned-and-suspended-announcement-july-3/"
+    },
+    {
+     "k": "b",
+     "s": "2023-07-07",
+     "sa": "2023-07-03",
+     "su": "https://fabtcg.com/articles/scheduled-banned-and-suspended-announcement-july-3/",
+     "e": null
+    }
+   ],
+   "r": "2020-08-28"
   },
   {
    "n": "Stubby Hammerers",
@@ -105,12 +174,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2022-08-01",
      "sa": "2022-07-29",
      "su": "https://fabtcg.com/articles/banned-suspended-announcement/",
      "e": null
     }
-   ]
+   ],
+   "r": "2021-05-07"
   },
   {
    "n": "Pulse of Isenloft",
@@ -119,6 +190,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2022-10-07",
      "sa": "2022-10-03",
      "su": "https://fabtcg.com/articles/banned-suspended-oct-3/",
@@ -126,7 +198,27 @@
      "ea": "2023-07-03",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-suspended-announcement-july-3/"
     }
-   ]
+   ],
+   "r": "2021-09-24"
+  },
+  {
+   "n": "Amulet of Ice",
+   "p": [
+    "3"
+   ],
+   "iv": [
+    {
+     "k": "s",
+     "s": "2023-01-30",
+     "sa": "2023-01-24",
+     "su": "https://fabtcg.com/articles/banned-and-suspended-announcement/",
+     "e": "2023-12-01",
+     "until": "until Iyslander becomes Living Legend",
+     "ea": "2023-11-27",
+     "eu": "https://fabtcg.com/articles/living-legends-iyslander-stormbind-kano-and-kassai-cintari-sellsword/"
+    }
+   ],
+   "r": "2021-09-24"
   },
   {
    "n": "Belittle",
@@ -137,12 +229,33 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2023-01-30",
      "sa": "2023-01-24",
      "su": "https://fabtcg.com/articles/banned-and-suspended-announcement/",
      "e": null
     }
-   ]
+   ],
+   "r": "2021-05-07"
+  },
+  {
+   "n": "Hypothermia",
+   "p": [
+    "3"
+   ],
+   "iv": [
+    {
+     "k": "s",
+     "s": "2023-01-30",
+     "sa": "2023-01-24",
+     "su": "https://fabtcg.com/articles/banned-and-suspended-announcement/",
+     "e": "2023-12-01",
+     "until": "until Iyslander becomes Living Legend",
+     "ea": "2023-11-27",
+     "eu": "https://fabtcg.com/articles/living-legends-iyslander-stormbind-kano-and-kassai-cintari-sellsword/"
+    }
+   ],
+   "r": "2022-06-24"
   },
   {
    "n": "Winter's Wail",
@@ -151,26 +264,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2023-01-30",
      "sa": "2023-01-24",
      "su": "https://fabtcg.com/articles/banned-and-suspended-announcement/",
      "e": null
     }
-   ]
-  },
-  {
-   "n": "Bloodsheath Skeleta",
-   "p": [
-    ""
    ],
-   "iv": [
-    {
-     "s": "2023-07-07",
-     "sa": "2023-07-03",
-     "su": "https://fabtcg.com/articles/scheduled-banned-and-suspended-announcement-july-3/",
-     "e": null
-    }
-   ]
+   "r": "2021-09-24"
   },
   {
    "n": "Bull's Eye Bracers",
@@ -179,14 +280,26 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2023-07-07",
      "sa": "2023-07-03",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-suspended-announcement-july-3/",
      "e": "2023-09-22",
      "ea": "2023-09-18",
      "eu": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement-sep19-23/"
+    },
+    {
+     "k": "s",
+     "s": "2023-09-22",
+     "sa": "2023-09-18",
+     "su": "https://fabtcg.com/articles/scheduled-banned-suspended-announcement-sep19-23/",
+     "e": "2023-11-06",
+     "until": "until Lexi, Livewire becomes Living Legend",
+     "ea": "2023-11-06",
+     "eu": "https://fabtcg.com/articles/scheduled-banned-and-suspended-announcement-nov6/"
     }
-   ]
+   ],
+   "r": "2020-03-27"
   },
   {
    "n": "Berserk",
@@ -195,12 +308,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-03-25",
      "sa": "2024-03-25",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-25-3-24/",
      "e": null
     }
-   ]
+   ],
+   "r": "2022-11-11"
   },
   {
    "n": "Crown of Seeds",
@@ -209,12 +324,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-03-25",
      "sa": "2024-03-25",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-25-3-24/",
      "e": null
     }
-   ]
+   ],
+   "r": "2021-09-24"
   },
   {
    "n": "Bonds of Ancestry",
@@ -224,6 +341,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-07-08",
      "sa": "2024-07-08",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-8-7-24/",
@@ -231,7 +349,8 @@
      "ea": "2026-11-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/"
     }
-   ]
+   ],
+   "r": "2023-03-24"
   },
   {
    "n": "Art of War",
@@ -240,12 +359,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
      "e": null
     }
-   ]
+   ],
+   "r": "2020-03-27"
   },
   {
    "n": "Bonds of Ancestry",
@@ -254,6 +375,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
@@ -261,7 +383,8 @@
      "ea": "2025-05-19",
      "eu": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-19-05-25/"
     }
-   ]
+   ],
+   "r": "2023-03-24"
   },
   {
    "n": "Cash In",
@@ -270,12 +393,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
      "e": null
     }
-   ]
+   ],
+   "r": "2020-08-28"
   },
   {
    "n": "Orihon of Mystic Tenets",
@@ -284,12 +409,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-05-31"
   },
   {
    "n": "Tome of Aetherwind",
@@ -298,12 +425,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
      "e": null
     }
-   ]
+   ],
+   "r": "2020-03-27"
   },
   {
    "n": "Tome of Divinity",
@@ -312,12 +441,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
      "e": null
     }
-   ]
+   ],
+   "r": "2021-05-07"
   },
   {
    "n": "Tome of Firebrand",
@@ -326,12 +457,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
      "e": null
     }
-   ]
+   ],
+   "r": "2022-06-24"
   },
   {
    "n": "Tome of Fyendal",
@@ -340,12 +473,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-09-09",
      "sa": "2024-09-03",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-sep02/",
      "e": null
     }
-   ]
+   ],
+   "r": "2019-10-11"
   },
   {
    "n": "Count Your Blessings",
@@ -354,12 +489,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-11-11",
      "sa": "2024-11-11",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-11-11-24/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "High Octane",
@@ -368,12 +505,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2024-11-11",
      "sa": "2024-11-11",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-11-11-24/",
      "e": null
     }
-   ]
+   ],
+   "r": "2020-03-27"
   },
   {
    "n": "Zephyr Needle",
@@ -382,12 +521,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-01-31",
      "sa": "2025-01-24",
      "su": "https://fabtcg.com/en/articles/banned-and-restricted-announcement-24-01-25/",
      "e": null
     }
-   ]
+   ],
+   "r": "2020-08-28"
   },
   {
    "n": "Count Your Blessings",
@@ -397,12 +538,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-05-20",
      "sa": "2025-05-19",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-19-05-25/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "Germinate",
@@ -411,6 +554,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-05-20",
      "sa": "2025-05-19",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-19-05-25/",
@@ -418,7 +562,8 @@
      "ea": "2025-09-01",
      "eu": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-01-09-25/"
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "Scepter of Pain",
@@ -427,6 +572,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-05-20",
      "sa": "2025-05-19",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-19-05-25/",
@@ -434,7 +580,8 @@
      "ea": "2026-03-23",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-23-03-26/"
     }
-   ]
+   ],
+   "r": "2023-07-23"
   },
   {
    "n": "Bonds of Agony",
@@ -443,12 +590,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-09-01",
      "sa": "2025-09-01",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-01-09-25/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-05-31"
   },
   {
    "n": "Golden Tipple",
@@ -458,12 +607,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-09-01",
      "sa": "2025-09-01",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-01-09-25/",
      "e": null
     }
-   ]
+   ],
+   "r": "2025-06-06"
   },
   {
    "n": "Plume of Evergrowth",
@@ -472,6 +623,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-09-01",
      "sa": "2025-09-01",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-01-09-25/",
@@ -479,7 +631,8 @@
      "ea": "2026-11-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/"
     }
-   ]
+   ],
+   "r": "2021-09-24"
   },
   {
    "n": "Talk a Big Game",
@@ -488,6 +641,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-09-01",
      "sa": "2025-09-01",
      "su": "https://fabtcg.com/en/articles/scheduled-banned-and-restricted-announcement-01-09-25/",
@@ -495,7 +649,8 @@
      "ea": "2026-06-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-29-06-26/"
     }
-   ]
+   ],
+   "r": "2024-02-02"
   },
   {
    "n": "Brand with Cinderclaw",
@@ -506,6 +661,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-12-15",
      "sa": "2025-12-14",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-15-12-25/",
@@ -513,7 +669,8 @@
      "ea": "2026-09-17",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-17-09-26/"
     }
-   ]
+   ],
+   "r": "2022-06-24"
   },
   {
    "n": "Chart the High Seas",
@@ -522,6 +679,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-12-15",
      "sa": "2025-12-14",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-15-12-25/",
@@ -529,7 +687,8 @@
      "ea": "2026-11-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/"
     }
-   ]
+   ],
+   "r": "2025-06-06"
   },
   {
    "n": "Orb-Weaver Spinneret",
@@ -539,6 +698,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-12-15",
      "sa": "2025-12-14",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-15-12-25/",
@@ -546,7 +706,8 @@
      "ea": "2026-10-26",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/"
     }
-   ]
+   ],
+   "r": "2025-01-31"
   },
   {
    "n": "Rootbound Carapace",
@@ -557,6 +718,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-12-15",
      "sa": "2025-12-14",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-15-12-25/",
@@ -564,7 +726,8 @@
      "ea": "2026-03-23",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-23-03-26/"
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "Wrath of Retribution",
@@ -573,6 +736,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2025-12-15",
      "sa": "2025-12-14",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-15-12-25/",
@@ -580,7 +744,8 @@
      "ea": "2026-11-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/"
     }
-   ]
+   ],
+   "r": "2025-01-31"
   },
   {
    "n": "Channel Lightning Valley",
@@ -589,12 +754,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-05-29",
      "sa": "2026-05-28",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-28-05-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "Electromagnetic Somersault",
@@ -604,12 +771,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-05-29",
      "sa": "2026-05-28",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-28-05-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "Electromagnetic Somersault",
@@ -618,6 +787,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-05-29",
      "sa": "2026-05-28",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-28-05-26/",
@@ -625,7 +795,8 @@
      "ea": "2026-06-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-29-06-26/"
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "Phantom Tidemaw",
@@ -634,12 +805,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-05-29",
      "sa": "2026-05-28",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-28-05-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2023-10-06"
   },
   {
    "n": "Reaping Blade",
@@ -648,6 +821,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-05-29",
      "sa": "2026-05-28",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-28-05-26/",
@@ -655,7 +829,8 @@
      "ea": "2026-11-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/"
     }
-   ]
+   ],
+   "r": "2020-08-28"
   },
   {
    "n": "Skyward Serenade",
@@ -664,6 +839,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-05-29",
      "sa": "2026-05-28",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-28-05-26/",
@@ -671,7 +847,8 @@
      "ea": "2026-06-30",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-29-06-26/"
     }
-   ]
+   ],
+   "r": "2025-03-14"
   },
   {
    "n": "Volzar, the Lightning Rod",
@@ -680,12 +857,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-05-29",
      "sa": "2026-05-28",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-28-05-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-09-20"
   },
   {
    "n": "Remembrance",
@@ -694,12 +873,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-07-06",
      "sa": "2026-06-30",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-29-06-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2019-10-11"
   },
   {
    "n": "Entwine Lightning",
@@ -710,6 +891,7 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-09-18",
      "sa": "2026-09-17",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-17-09-26/",
@@ -717,7 +899,8 @@
      "ea": "2026-10-26",
      "eu": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/"
     }
-   ]
+   ],
+   "r": "2021-09-24"
   },
   {
    "n": "Traverse the Universe",
@@ -726,12 +909,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-10-26",
      "sa": "2026-10-26",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-05-31"
   },
   {
    "n": "Decimator Great Axe",
@@ -740,12 +925,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-12-07",
      "sa": "2026-11-30",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2023-07-23"
   },
   {
    "n": "Ripple Away",
@@ -754,12 +941,14 @@
    ],
    "iv": [
     {
+     "k": "b",
      "s": "2026-12-07",
      "sa": "2026-11-30",
      "su": "https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-30-11-26/",
      "e": null
     }
-   ]
+   ],
+   "r": "2024-02-02"
   }
  ],
  "ll": [
@@ -1032,6 +1221,383 @@
    "n": "Kunai of Retribution",
    "d": "2026-10-30",
    "u": "https://fabtcg.com/articles/living-legend-cindra/"
+  }
+ ],
+ "heroes": [
+  {
+   "n": "Bravo, Showstopper",
+   "c": "Guardian",
+   "d": "2019-10-11",
+   "set": "BVO"
+  },
+  {
+   "n": "Dorinthea Ironsong",
+   "c": "Warrior",
+   "d": "2019-10-11",
+   "set": "TEA"
+  },
+  {
+   "n": "Katsu, the Wanderer",
+   "c": "Ninja",
+   "d": "2019-10-11",
+   "set": "KSU"
+  },
+  {
+   "n": "Rhinar, Reckless Rampage",
+   "c": "Brute",
+   "d": "2019-10-11",
+   "set": "RNR"
+  },
+  {
+   "n": "Azalea, Ace in the Hole",
+   "c": "Ranger",
+   "d": "2020-03-27",
+   "set": "ARC",
+   "ll": "2025-07-18"
+  },
+  {
+   "n": "Dash, Inventor Extraordinaire",
+   "c": "Mechanologist",
+   "d": "2020-03-27",
+   "set": "ARC",
+   "ll": "2025-07-11"
+  },
+  {
+   "n": "Kano, Dracai of Aether",
+   "c": "Wizard",
+   "d": "2020-03-27",
+   "set": "ARC",
+   "ll": "2025-12-19"
+  },
+  {
+   "n": "Viserai, Rune Blood",
+   "c": "Runeblade",
+   "d": "2020-03-27",
+   "set": "ARC",
+   "ll": "2025-02-28"
+  },
+  {
+   "n": "Chane, Bound by Shadow",
+   "c": "Shadow, Runeblade",
+   "d": "2021-05-07",
+   "set": "MON",
+   "ll": "2022-06-24"
+  },
+  {
+   "n": "Levia, Shadowborn Abomination",
+   "c": "Shadow, Brute",
+   "d": "2021-05-07",
+   "set": "MON"
+  },
+  {
+   "n": "Prism, Sculptor of Arc Light",
+   "c": "Light, Illusionist",
+   "d": "2021-05-07",
+   "set": "MON",
+   "ll": "2022-08-30"
+  },
+  {
+   "n": "Ser Boltyn, Breaker of Dawn",
+   "c": "Light, Warrior",
+   "d": "2021-05-07",
+   "set": "MON"
+  },
+  {
+   "n": "Briar, Warden of Thorns",
+   "c": "Elemental, Runeblade",
+   "d": "2021-09-24",
+   "set": "ELE",
+   "ll": "2023-09-22"
+  },
+  {
+   "n": "Lexi, Livewire",
+   "c": "Elemental, Ranger",
+   "d": "2021-09-24",
+   "set": "ELE",
+   "ll": "2023-11-06"
+  },
+  {
+   "n": "Oldhim, Grandfather of Eternity",
+   "c": "Elemental, Guardian",
+   "d": "2021-09-24",
+   "set": "ELE",
+   "ll": "2023-07-07"
+  },
+  {
+   "n": "Bravo, Star of the Show",
+   "c": "Elemental, Guardian",
+   "d": "2022-02-04",
+   "set": "EVR",
+   "ll": "2022-06-24"
+  },
+  {
+   "n": "Dromai, Ash Artist",
+   "c": "Draconic, Illusionist",
+   "d": "2022-06-24",
+   "set": "UPR",
+   "ll": "2024-04-19"
+  },
+  {
+   "n": "Fai, Rising Rebellion",
+   "c": "Draconic, Ninja",
+   "d": "2022-06-24",
+   "set": "UPR",
+   "ll": "2026-10-23"
+  },
+  {
+   "n": "Iyslander, Stormbind",
+   "c": "Elemental, Wizard",
+   "d": "2022-06-24",
+   "set": "UPR",
+   "ll": "2023-12-01"
+  },
+  {
+   "n": "Arakni, Huntsman",
+   "c": "Assassin",
+   "d": "2022-11-11",
+   "set": "DYN"
+  },
+  {
+   "n": "Riptide, Lurker of the Deep",
+   "c": "Ranger",
+   "d": "2023-03-24",
+   "set": "OUT"
+  },
+  {
+   "n": "Uzuri, Switchblade",
+   "c": "Assassin",
+   "d": "2023-03-24",
+   "set": "OUT"
+  },
+  {
+   "n": "Prism, Awakener of Sol",
+   "c": "Light, Illusionist",
+   "d": "2023-07-23",
+   "set": "DTD",
+   "ll": "2026-07-03"
+  },
+  {
+   "n": "Vynnset, Iron Maiden",
+   "c": "Shadow, Runeblade",
+   "d": "2023-07-23",
+   "set": "DTD"
+  },
+  {
+   "n": "Dash I/O",
+   "c": "Mechanologist",
+   "d": "2023-10-06",
+   "set": "EVO",
+   "ll": "2026-10-16"
+  },
+  {
+   "n": "Maxx 'The Hype' Nitro",
+   "c": "Mechanologist",
+   "d": "2023-10-06",
+   "set": "EVO"
+  },
+  {
+   "n": "Teklovossen, Esteemed Magnate",
+   "c": "Mechanologist",
+   "d": "2023-10-06",
+   "set": "EVO"
+  },
+  {
+   "n": "Betsy, Skin in the Game",
+   "c": "Guardian",
+   "d": "2024-02-02",
+   "set": "HVY"
+  },
+  {
+   "n": "Kassai of the Golden Sand",
+   "c": "Warrior",
+   "d": "2024-02-02",
+   "set": "HVY",
+   "ll": "2026-10-16"
+  },
+  {
+   "n": "Kayo, Armed and Dangerous",
+   "c": "Brute",
+   "d": "2024-02-02",
+   "set": "HVY",
+   "ll": "2026-03-13"
+  },
+  {
+   "n": "Olympia, Prized Fighter",
+   "c": "Warrior",
+   "d": "2024-02-02",
+   "set": "HVY"
+  },
+  {
+   "n": "Victor Goldmane, High and Mighty",
+   "c": "Guardian",
+   "d": "2024-02-02",
+   "set": "HVY",
+   "ll": "2026-07-10"
+  },
+  {
+   "n": "Enigma, Ledger of Ancestry",
+   "c": "Mystic, Illusionist",
+   "d": "2024-05-31",
+   "set": "MST",
+   "ll": "2025-04-25"
+  },
+  {
+   "n": "Nuu, Alluring Desire",
+   "c": "Mystic, Assassin",
+   "d": "2024-05-31",
+   "set": "MST",
+   "ll": "2025-06-20"
+  },
+  {
+   "n": "Zen, Tamer of Purpose",
+   "c": "Mystic, Ninja",
+   "d": "2024-05-31",
+   "set": "MST",
+   "ll": "2025-04-25"
+  },
+  {
+   "n": "Aurora, Shooting Star",
+   "c": "Elemental, Runeblade",
+   "d": "2024-09-20",
+   "set": "ROS",
+   "ll": "2025-05-09"
+  },
+  {
+   "n": "Florian, Rotwood Harbinger",
+   "c": "Elemental, Runeblade",
+   "d": "2024-09-20",
+   "set": "ROS",
+   "ll": "2026-01-23"
+  },
+  {
+   "n": "Oscilio, Constella Intelligence",
+   "c": "Elemental, Wizard",
+   "d": "2024-09-20",
+   "set": "ROS",
+   "ll": "2026-10-16"
+  },
+  {
+   "n": "Verdance, Thorn of the Rose",
+   "c": "Elemental, Wizard",
+   "d": "2024-09-20",
+   "set": "ROS",
+   "ll": "2026-03-20"
+  },
+  {
+   "n": "Jarl Vetreiði",
+   "c": "Elemental, Guardian",
+   "d": "2024-11-29",
+   "set": "AJV"
+  },
+  {
+   "n": "Arakni, 5L!p3d 7hRu 7h3 cR4X",
+   "c": "Chaos, Assassin",
+   "d": "2025-01-31",
+   "set": "HNT"
+  },
+  {
+   "n": "Arakni, Marionette",
+   "c": "Chaos, Assassin",
+   "d": "2025-01-31",
+   "set": "HNT",
+   "ll": "2026-10-23"
+  },
+  {
+   "n": "Cindra, Dracai of Retribution",
+   "c": "Royal, Draconic, Ninja",
+   "d": "2025-01-31",
+   "set": "HNT",
+   "ll": "2026-10-30"
+  },
+  {
+   "n": "Fang, Dracai of Blades",
+   "c": "Royal, Draconic, Warrior",
+   "d": "2025-01-31",
+   "set": "HNT"
+  },
+  {
+   "n": "Gravy Bones, Shipwrecked Looter",
+   "c": "Pirate, Necromancer",
+   "d": "2025-05-30",
+   "set": "AGB"
+  },
+  {
+   "n": "Marlynn, Treasure Hunter",
+   "c": "Pirate, Ranger",
+   "d": "2025-06-06",
+   "set": "SEA"
+  },
+  {
+   "n": "Puffin, Hightail",
+   "c": "Pirate, Mechanologist",
+   "d": "2025-06-06",
+   "set": "SEA"
+  },
+  {
+   "n": "Ira, Scarlet Revenger",
+   "c": "Ninja",
+   "d": "2025-07-11",
+   "set": "ASR"
+  },
+  {
+   "n": "Valda, Seismic Impact",
+   "c": "Guardian",
+   "d": "2025-08-08",
+   "set": "MPG"
+  },
+  {
+   "n": "Pleiades, Superstar",
+   "c": "Revered, Guardian",
+   "d": "2025-09-19",
+   "set": "APS"
+  },
+  {
+   "n": "Kayo, Underhanded Cheat",
+   "c": "Reviled, Brute",
+   "d": "2025-09-26",
+   "set": "SUP"
+  },
+  {
+   "n": "Lyath Goldmane, Vile Savant",
+   "c": "Reviled, Guardian",
+   "d": "2025-09-26",
+   "set": "SUP"
+  },
+  {
+   "n": "Tuffnut, Bumbling Hulkster",
+   "c": "Revered, Brute",
+   "d": "2025-09-26",
+   "set": "SUP"
+  },
+  {
+   "n": "Hala, Bladesaint of the Vow",
+   "c": "Warrior",
+   "d": "2026-04-17",
+   "set": "AHA"
+  },
+  {
+   "n": "Zyggy Starlight",
+   "c": "Lightning, Illusionist",
+   "d": "2026-05-29",
+   "set": "AZS"
+  },
+  {
+   "n": "Aurora, Legacy of Tempest",
+   "c": "Lightning, Runeblade",
+   "d": "2026-06-05",
+   "set": "OMN"
+  },
+  {
+   "n": "Oscilio, Forked Continuum",
+   "c": "Lightning, Wizard",
+   "d": "2026-06-05",
+   "set": "OMN"
+  },
+  {
+   "n": "Dr. Mortimer, Blight of the Pits",
+   "c": "Assassin",
+   "d": "2026-11-14",
+   "set": "AMO"
   }
  ]
 }

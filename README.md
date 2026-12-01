@@ -1,8 +1,18 @@
 # FaB Legality Changes
 
-An interactive timeline of every **Flesh and Blood Classic Constructed** ban and unban, drawn as a Gantt chart against booster set releases and Living Legend retirements.
+An interactive timeline of every **Flesh and Blood Classic Constructed** ban, suspension and unban, drawn as a Gantt chart against booster set releases, heroes entering the format and Living Legend retirements.
 
-Each card gets a row with a bar for every stretch it spent on the ban list. Hover a bar for its dates and duration, or click it to pin the full history with links to the official announcements. You can search, filter (banned now, unbanned since, change pending), and sort by date, ban length or name. Below the chart sits a full change log in date order.
+**The overview.** Each card gets a row with a bar for every stretch it spent banned (red) or suspended (amber). Two rows under the cards mark heroes entering CC and heroes retiring to Living Legend. You can search, filter (banned or suspended now, legal again, change pending, ever suspended), and sort by date, time restricted or name. Below the chart sits a full change log in date order.
+
+**One card in detail.** Pick a card from the menu, or click its row, to see its whole history on a timeline:
+
+- each ban, suspension and unban, with announcement and effective dates and links to the official articles
+- other cards changed in the same announcement
+- for suspensions, LSS's "until X becomes Living Legend" condition, and whether that's actually how it ended
+- the format on each of those dates: how many booster sets were out, the latest one, and every hero legal in CC
+- between changes, what happened to the format: sets released, heroes entering, heroes retiring
+
+Dashed lines on the chart mark the pinned card's changes, so you can see what else moved at the same time.
 
 Deep links work too. `…/#plunder-run` opens the page with Plunder Run pinned.
 
@@ -22,11 +32,22 @@ data/overrides.tsv ──┘                                       ├──► 
 | `data/overrides.tsv` | Official changes fab-cube hasn't published yet | Hand |
 | `scripts/build_data.py` | Downloads fab-cube data and builds `bans.json` (stdlib only) | Hand |
 
+The build script also checks the dates in `sets.json` against fab-cube and prints a warning if one disagrees. fab-cube doesn't mark which sets are main booster sets, so the list itself stays hand-picked.
+
 ### Data source
 
-Ban events come from the community-maintained [fab-cube card database](https://github.com/the-fab-cube/flesh-and-blood-cards) (`banned-cc.csv` and `living-legend-cc.csv` on its `develop` branch). fab-cube records each official Legend Story Studios announcement with its announcement date, effective date and article link.
+Everything comes from the community-maintained [fab-cube card database](https://github.com/the-fab-cube/flesh-and-blood-cards), on its `develop` branch:
 
-fab-cube sometimes trails an announcement by a few days. When that happens, add the missing rows to `data/overrides.tsv` using the same columns. The build script ignores any override that fab-cube already has, so stale rows do no harm, but you can delete them once upstream catches up.
+| fab-cube file | Used for |
+|---|---|
+| `banned-cc.csv`, `suspended-cc.csv` | Ban and suspension events, one row per card pitch, with announcement date, effective date and article link |
+| `living-legend-cc.csv` | Heroes and weapons retired to Living Legend |
+| `card.csv` | Finding the heroes (adult heroes only, skipping any fab-cube marks as not CC legal) |
+| `card-printing.csv`, `set.csv`, `set-printing.csv` | Each card's and hero's first release date |
+
+A hero counts as legal in CC from its first printing until its Living Legend date. Classic Constructed has no rotation, so every released set stays legal.
+
+fab-cube sometimes trails an announcement by a few days. When that happens, add the missing ban or unban rows to `data/overrides.tsv` using the same columns as `banned-cc.csv`. (Overrides cover bans only. Suspensions are rare, so add support for them if one is ever needed.) The build script ignores any override that fab-cube already has, so stale rows do no harm, but you can delete them once upstream catches up.
 
 ### `bans.json` format
 
@@ -37,12 +58,20 @@ fab-cube sometimes trails an announcement by a few days. When that happens, add 
   "bans": [{
     "n": "Plunder Run",             // card name
     "p": ["1", "2", "3"],           // banned pitches: 1 red, 2 yellow, 3 blue, "" none
-    "iv": [{                        // one entry per time on the ban list
-      "s": "2022-01-17", "sa": "2022-01-12", "su": "https://…",   // ban: effective, announced, article
-      "e": "2026-12-07", "ea": "2026-11-30", "eu": "https://…"    // unban (e is null while still banned)
+    "r": "2021-09-24",              // first release date
+    "iv": [{                        // one entry per ban or suspension
+      "k": "b",                     // "b" ban, "s" suspension
+      "s": "2022-01-17", "sa": "2022-01-12", "su": "https://…",   // start: effective, announced, article
+      "e": "2026-12-07", "ea": "2026-11-30", "eu": "https://…",   // end (e is null while ongoing)
+      "until": "until X becomes Living Legend"                     // suspensions only
     }]
   }],
-  "ll": [{ "n": "Briar, Warden of Thorns", "d": "2023-09-22", "u": "https://…" }]
+  "ll": [{ "n": "Briar, Warden of Thorns", "d": "2023-09-22", "u": "https://…" }],
+  "heroes": [{                      // every CC hero
+    "n": "Briar, Warden of Thorns", "c": "Elemental, Runeblade",   // name, classes and talents
+    "d": "2021-09-24", "set": "ELE",                              // first release
+    "ll": "2023-09-22"                                            // Living Legend date, if any
+  }]
 }
 ```
 
@@ -78,9 +107,9 @@ One-time repo settings:
 
 ## Known gaps
 
-- Suspensions aren't drawn. Bloodsheath Skeleta's suspension before its July 2023 ban and Bull's Eye Bracers' move from banned to suspended in September 2023 only show up as the ban portion.
+- Hero data is only as current as fab-cube. As of December 2026 fab-cube has no entries for Usurp the Shadow Throne, so heroes from that set don't appear yet. They'll show up on the next weekly rebuild after fab-cube adds them.
 - Set releases are hand-maintained in `data/sets.json`, so new sets need a one-line addition. Outbreak's three-letter code isn't public yet, so its chart label uses the full name for now.
-- This covers Classic Constructed only. fab-cube also tracks Silver Age, Blitz, Living Legend and Commoner bans, which could become a format switcher later.
+- This covers Classic Constructed only.
 
 ## Credits
 

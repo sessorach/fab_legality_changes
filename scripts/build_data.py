@@ -4,17 +4,24 @@ Build data/bans.json for the Classic Constructed ban timeline.
 
 What this script does
 ---------------------
-1. Downloads two tab-separated files from the community-maintained
-   fab-cube card database (https://github.com/the-fab-cube/flesh-and-blood-cards):
-     - banned-cc.csv          one row per ban OR unban event, per card printing/pitch
+1. Downloads tab-separated files from the community-maintained fab-cube
+   card database (https://github.com/the-fab-cube/flesh-and-blood-cards):
+     - banned-cc.csv          one row per ban OR unban event, per card pitch
+     - suspended-cc.csv       one row per suspension OR its end, per card pitch
      - living-legend-cc.csv   one row per hero or weapon retired to Living Legend
-2. Merges in data/overrides.tsv, a hand-maintained file for official
+     - card.csv               every card, used to find the heroes
+     - card-printing.csv      every printing, used for first-release dates
+     - set.csv, set-printing.csv   set codes and release dates
+2. Merges in data/overrides.tsv, a hand-maintained file for official ban
    announcements that fab-cube hasn't picked up yet. Rows already present
    upstream get de-duplicated, so overrides can stay put until you tidy them.
-3. Pairs each ban event with the next unban event for the same card to build
-   ban intervals, then groups pitches that share identical intervals into a
-   single chart row (e.g. "Bonds of Ancestry" Yellow + Blue).
-4. Writes data/bans.json, which index.html loads at runtime.
+3. Pairs each ban (or suspension) event with the next matching end event for
+   the same card to build intervals, then groups pitches that share identical
+   histories into a single chart row (e.g. "Bonds of Ancestry" Yellow + Blue).
+4. Lists every Classic Constructed hero with its first release date and, if
+   it has one, its Living Legend date.
+5. Checks the hand-maintained data/sets.json dates against fab-cube.
+6. Writes data/bans.json, which index.html loads at runtime.
 
 Usage
 -----
@@ -42,12 +49,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "data" / "bans.json"
 OVERRIDES_FILE = ROOT / "data" / "overrides.tsv"
+SETS_FILE = ROOT / "data" / "sets.json"
 
 # fab-cube publishes English CSVs under this path. Their default branch is
 # "develop"; "main" lags behind, so develop is the sensible default.
 RAW_BASE = "https://raw.githubusercontent.com/the-fab-cube/flesh-and-blood-cards/{ref}/csvs/english/{name}"
 BANNED_FILE = "banned-cc.csv"
+SUSPENDED_FILE = "suspended-cc.csv"
 LL_FILE = "living-legend-cc.csv"
+CARD_FILE = "card.csv"
+PRINTING_FILE = "card-printing.csv"
+SET_FILE = "set.csv"
+SET_PRINTING_FILE = "set-printing.csv"
+
+# card.csv has long rules-text fields; the csv module's default limit is too small.
+csv.field_size_limit(10**8)
 
 
 # --------------------------------------------------------------------------
@@ -94,18 +110,20 @@ def event_key(row: dict) -> tuple:
     return (row["Card Unique ID"], row["Status Active"], day(row["Date In Effect"]))
 
 
-def build_intervals(rows: list[dict]) -> tuple[dict, dict]:
+def build_intervals(rows: list[dict], kind: str, intervals: dict, meta: dict) -> None:
     """
-    Walk events in date order and pair bans with later unbans.
+    Walk events in date order and pair each start (Status Active = Yes) with
+    the next end (No) for the same card, adding to `intervals` in place.
 
-    Returns
-      intervals: card printing uid -> list of {s, sa, su, e, ea, eu}
-                 s/e = effective ban/unban date, sa/ea = announcement dates,
-                 su/eu = announcement article URLs. e is None while still banned.
-      meta:      card printing uid -> (card name, pitch string)
+      kind       "b" for bans, "s" for suspensions
+      intervals  card uid -> list of {k, s, sa, su, e, ea, eu[, until]}
+                 s/e = effective start/end date, sa/ea = announcement dates,
+                 su/eu = announcement article URLs. e is None while ongoing.
+                 Suspensions also carry `until`, LSS's stated end condition,
+                 e.g. "until Bravo, Star of the Show becomes Living Legend".
+      meta       card uid -> (card name, pitch string)
     """
-    intervals: dict[str, list[dict]] = defaultdict(list)
-    meta: dict[str, tuple[str, str]] = {}
+    what = "ban" if kind == "b" else "suspension"
 
     for r in sorted(rows, key=lambda r: (r["Date In Effect"], r["Status Active"])):
         uid = r["Card Unique ID"]
@@ -113,33 +131,96 @@ def build_intervals(rows: list[dict]) -> tuple[dict, dict]:
         effective, announced, article = day(r["Date In Effect"]), day(r["Date Announced"]), r["Legality Article"]
 
         if r["Status Active"] == "Yes":
-            # A new ban opens a fresh interval.
-            intervals[uid].append({"s": effective, "sa": announced, "su": article, "e": None})
+            # A new ban or suspension opens a fresh interval.
+            iv = {"k": kind, "s": effective, "sa": announced, "su": article, "e": None}
+            until = (r.get("Planned End") or "").strip()
+            if until:
+                iv["until"] = until
+            intervals[uid].append(iv)
         else:
-            # An unban closes the most recent open interval, if there is one.
-            open_iv = intervals[uid][-1] if intervals[uid] else None
+            # An end event closes the most recent open interval of the same kind.
+            open_iv = next((iv for iv in reversed(intervals[uid]) if iv["k"] == kind), None)
             if open_iv and open_iv["e"] is None:
                 open_iv.update(e=effective, ea=announced, eu=article)
             else:
-                # Unban without a recorded ban (e.g. a card that was suspended
-                # rather than banned). Flag it so it doesn't vanish silently.
-                print(f"warning: unban with no open ban: {r['Card Name']} {effective}", file=sys.stderr)
-
-    return intervals, meta
+                # Flag it so a data problem doesn't vanish silently.
+                print(f"warning: {what} end with no open {what}: {r['Card Name']} {effective}", file=sys.stderr)
 
 
-def group_rows(intervals: dict, meta: dict) -> list[dict]:
+def release_dates(printings: list[dict], sets: list[dict], set_printings: list[dict]) -> tuple[dict, dict]:
+    """
+    Returns
+      set_dates:  set code (e.g. "HVY") -> earliest release date of any edition
+      card_first: card uid -> (first release date, set code) across all printings
+    """
+    code_of = {s["Unique ID"]: s["Identifier"] for s in sets}
+    set_dates: dict[str, str] = {}
+    for sp in set_printings:
+        d, code = day(sp["Initial Release Date"]), code_of.get(sp["Set Unique ID"])
+        if d and code and (code not in set_dates or d < set_dates[code]):
+            set_dates[code] = d
+
+    card_first: dict[str, tuple[str, str]] = {}
+    for p in printings:
+        d = set_dates.get(p["Set ID"])
+        uid = p["Card Unique ID"]
+        if d and (uid not in card_first or d < card_first[uid][0]):
+            card_first[uid] = (d, p["Set ID"])
+    return set_dates, card_first
+
+
+def build_heroes(cards: list[dict], card_first: dict, living_legends: list[dict]) -> list[dict]:
+    """
+    Every hero that can be played in Classic Constructed: adult heroes only
+    (young heroes are Blitz-sized), skipping anything fab-cube marks as not
+    CC legal and special heroes with no dated printing (e.g. event-only ones).
+    Each entry: n name, c classes/talents, d first release, set first set,
+    ll Living Legend effective date (absent while still legal).
+    """
+    ll_date = {r["Card Name"]: day(r["Date In Effect"]) for r in living_legends}
+    out = []
+    for c in cards:
+        types = [t.strip() for t in c["Types"].split(",")]
+        if "Hero" not in types or "Young" in types or c.get("CC Legal") == "No":
+            continue
+        first = card_first.get(c["Unique ID"])
+        if not first:
+            continue
+        h = {"n": c["Name"], "c": ", ".join(t for t in types if t != "Hero"), "d": first[0], "set": first[1]}
+        if c["Name"] in ll_date:
+            h["ll"] = ll_date[c["Name"]]
+        out.append(h)
+    out.sort(key=lambda h: (h["d"], h["n"]))
+    return out
+
+
+def check_sets(set_dates: dict) -> None:
+    """Warn when a hand-entered date in data/sets.json disagrees with fab-cube."""
+    if not SETS_FILE.exists():
+        return
+    for st in json.loads(SETS_FILE.read_text(encoding="utf-8"))["sets"]:
+        upstream = set_dates.get(st["code"])
+        if upstream and upstream != st["date"]:
+            print(f"warning: sets.json says {st['code']} released {st['date']}, fab-cube says {upstream}", file=sys.stderr)
+
+
+def group_rows(intervals: dict, meta: dict, card_first: dict) -> list[dict]:
     """
     Collapse printings of the same card that share identical ban histories
     into one chart row. Pitches: "1" red, "2" yellow, "3" blue, "" none
-    (weapons, equipment, heroes).
+    (weapons, equipment, heroes). Each row also gets r, the card's first
+    release date, so the page can show how long it was legal before a ban.
     """
     groups: dict[tuple, dict] = {}
     for uid, ivs in intervals.items():
+        ivs.sort(key=lambda iv: iv["s"])
         name, pitch = meta[uid]
         key = (name, json.dumps(ivs, sort_keys=True))
         g = groups.setdefault(key, {"n": name, "p": [], "iv": ivs})
         g["p"].append(pitch)
+        released = card_first.get(uid, ("",))[0]
+        if released and (not g.get("r") or released < g["r"]):
+            g["r"] = released
 
     out = list(groups.values())
     for g in out:
@@ -159,8 +240,12 @@ def main() -> int:
     ap.add_argument("--source-dir", type=Path, help="read CSVs from this folder instead of downloading")
     args = ap.parse_args()
 
-    banned = fetch(BANNED_FILE, args.ref, args.source_dir)
-    living_legends = fetch(LL_FILE, args.ref, args.source_dir)
+    load = lambda name: fetch(name, args.ref, args.source_dir)
+    banned = load(BANNED_FILE)
+    suspended = load(SUSPENDED_FILE)
+    living_legends = load(LL_FILE)
+    cards = load(CARD_FILE)
+    set_dates, card_first = release_dates(load(PRINTING_FILE), load(SET_FILE), load(SET_PRINTING_FILE))
 
     # Merge overrides, skipping any event upstream already records.
     seen = {event_key(r) for r in banned}
@@ -169,31 +254,37 @@ def main() -> int:
         print(f"applying {len(extra)} override row(s) not yet in fab-cube", file=sys.stderr)
     banned += extra
 
-    intervals, meta = build_intervals(banned)
+    intervals: dict[str, list[dict]] = defaultdict(list)
+    meta: dict[str, tuple[str, str]] = {}
+    build_intervals(banned, "b", intervals, meta)
+    build_intervals(suspended, "s", intervals, meta)
+    check_sets(set_dates)
     payload = {
         # The page shows this so readers know how fresh the data is. It only
         # changes when the underlying events change (see below), which keeps
         # the scheduled workflow from opening no-op pull requests.
         "updated": None,
         "source": f"the-fab-cube/flesh-and-blood-cards@{args.ref}" if not args.source_dir else str(args.source_dir),
-        "bans": group_rows(intervals, meta),
+        "bans": group_rows(intervals, meta, card_first),
         "ll": sorted(
             ({"n": r["Card Name"], "d": day(r["Date In Effect"]), "u": r.get("Legality Article", "")}
              for r in living_legends),
             key=lambda x: (x["d"], x["n"]),
         ),
+        "heroes": build_heroes(cards, card_first, living_legends),
     }
 
     # Only bump the "updated" stamp when the actual data changed.
     previous = json.loads(OUT_FILE.read_text(encoding="utf-8")) if OUT_FILE.exists() else {}
-    same = all(previous.get(k) == payload[k] for k in ("bans", "ll"))
+    same = all(previous.get(k) == payload[k] for k in ("bans", "ll", "heroes"))
     payload["updated"] = previous.get("updated") if same and previous.get("updated") else \
         datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT_FILE.relative_to(ROOT)}: {len(payload['bans'])} ban rows, "
-          f"{len(payload['ll'])} Living Legend entries ({'unchanged' if same else 'changed'})", file=sys.stderr)
+          f"{len(payload['ll'])} Living Legend entries, {len(payload['heroes'])} heroes "
+          f"({'unchanged' if same else 'changed'})", file=sys.stderr)
     return 0
 
 
