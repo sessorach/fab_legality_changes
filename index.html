@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaB CC Ban Timeline</title>
+  <meta name="description" content="Every Flesh and Blood Classic Constructed ban and unban on one timeline, against set releases and Living Legend retirements.">
+
+  <!-- Fonts: Cinzel echoes the game's display lettering, Source Sans 3 keeps body text readable. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== Header and key figures (numbers filled in by app.js) ===== -->
+<section class="band">
+  <div class="wrap">
+    <h1>Every Classic Constructed ban, on one timeline</h1>
+    <p class="lede">
+      Every Flesh and Blood Classic Constructed ban and unban since the first one in March 2021,
+      plotted against booster set releases and Living Legend retirements. Hover or tap a bar
+      for dates, duration and the official announcement.
+    </p>
+    <div class="kpis">
+      <div class="kpi"><b id="k-now">–</b><span>entries banned in CC today</span></div>
+      <div class="kpi"><b id="k-total">–</b><span>cards banned at some point</span></div>
+      <div class="kpi"><b id="k-long">–</b><span id="k-long-label">longest ban</span></div>
+      <div class="kpi"><b id="k-ll">–</b><span>heroes and weapons retired to Living Legend</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Controls and the chart ===== -->
+<section class="band band-tight">
+  <div class="wrap">
+    <div class="ctl">
+      <label>Find <input id="q" type="search" placeholder="Card name" autocomplete="off"></label>
+      <label>Show
+        <select id="f">
+          <option value="all">All entries</option>
+          <option value="banned">Banned now</option>
+          <option value="unbanned">Unbanned since</option>
+          <option value="pending">Change pending</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="s">
+          <option value="date">First ban date</option>
+          <option value="dur">Longest ban</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+      <label><input id="ll" type="checkbox" checked> Living Legend row</label>
+    </div>
+
+    <div class="chartbox">
+      <div class="scroll">
+        <svg id="chart" role="img" aria-label="Gantt chart of Classic Constructed bans over time"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="sw sw-ended"></i>Banned (ended)</span>
+        <span><i class="sw sw-ongoing"></i>Still banned</span>
+        <span><i class="sw sw-pending"></i>Announced, not yet in effect</span>
+        <span><i class="sw sw-set"></i>Booster set release</span>
+        <span>◆ Living Legend retirement</span>
+        <span><i class="dot p1"></i><i class="dot p2"></i><i class="dot p3"></i> pitch colors banned</span>
+      </div>
+    </div>
+
+    <!-- Clicking a row pins its full history here. Also driven by the URL hash, e.g. #plunder-run -->
+    <div id="detail"><span class="muted">Tap a bar or card name to pin its details here.</span></div>
+  </div>
+</section>
+
+<!-- ===== Chronological change log ===== -->
+<section class="band alt">
+  <div class="wrap">
+    <h2>Every change, in order</h2>
+    <div class="scroll">
+      <table class="stack" id="log">
+        <thead><tr><th>Effective</th><th>Change</th><th>Card</th><th>Duration</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted notes">
+      Data: official Legend Story Studios Banned &amp; Restricted and Living Legend announcements, via the
+      community-maintained <a href="https://github.com/the-fab-cube/flesh-and-blood-cards">fab-cube card database</a>,
+      plus any hand-entered overrides in this repo. Dates are effective dates; an asterisk marks a change that
+      hasn't taken effect yet. Pitch-specific bans list only the banned colors. Suspensions that predate a ban
+      (Bloodsheath Skeleta before July 2023) or follow one (Bull's Eye Bracers after September 2023) aren't drawn.
+      <span id="updated"></span>
+    </p>
+  </div>
+</section>
+
+<!-- Floating tooltip, positioned by app.js -->
+<div id="tip" role="tooltip"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

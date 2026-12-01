@@ -1,0 +1,42 @@
+# Rebuilds data/bans.json from the fab-cube database every Tuesday and opens a
+# pull request when anything changed (new bans, unbans or Living Legend entries).
+# Review the PR, merge it, and the Pages workflow redeploys the chart.
+#
+# One-time setup: repo Settings > Actions > General > Workflow permissions >
+# tick "Allow GitHub Actions to create and approve pull requests".
+name: Update ban data
+
+on:
+  schedule:
+    - cron: "17 15 * * 2"   # Tuesdays 15:17 UTC (7:17am Pacific); LSS announcements usually land Mon/Tue
+  workflow_dispatch:         # run on demand from the Actions tab, e.g. right after an announcement
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild data from fab-cube
+        run: python3 scripts/build_data.py
+
+      # Does nothing if bans.json is unchanged; otherwise opens or updates one PR.
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/update-ban-data
+          delete-branch: true
+          commit-message: Update ban data from fab-cube
+          title: Update ban data from fab-cube
+          body: |
+            Automated rebuild of `data/bans.json` from the fab-cube database.
+            Check the diff against the latest official announcement before merging.
+            If fab-cube now includes rows from `data/overrides.tsv`, you can delete them there.

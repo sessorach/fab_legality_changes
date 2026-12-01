@@ -1,0 +1,26 @@
+{
+ "_comment": "Main booster set releases drawn as vertical rules on the chart. Hand-maintained: code = short label on the chart, name = tooltip text, date = release date (YYYY-MM-DD), upcoming = true draws a dashed rule. Dates come from fab-cube's set-printing.csv where available.",
+ "sets": [
+  {"code": "WTR", "name": "Welcome to Rathe", "date": "2019-10-11"},
+  {"code": "ARC", "name": "Arcane Rising", "date": "2020-03-27"},
+  {"code": "CRU", "name": "Crucible of War", "date": "2020-08-28"},
+  {"code": "MON", "name": "Monarch", "date": "2021-05-07"},
+  {"code": "ELE", "name": "Tales of Aria", "date": "2021-09-24"},
+  {"code": "EVR", "name": "Everfest", "date": "2022-02-04"},
+  {"code": "UPR", "name": "Uprising", "date": "2022-06-24"},
+  {"code": "DYN", "name": "Dynasty", "date": "2022-11-11"},
+  {"code": "OUT", "name": "Outsiders", "date": "2023-03-24"},
+  {"code": "DTD", "name": "Dusk till Dawn", "date": "2023-07-23"},
+  {"code": "EVO", "name": "Bright Lights", "date": "2023-10-06"},
+  {"code": "HVY", "name": "Heavy Hitters", "date": "2024-02-02"},
+  {"code": "MST", "name": "Part the Mistveil", "date": "2024-05-31"},
+  {"code": "ROS", "name": "Rosetta", "date": "2024-09-20"},
+  {"code": "HNT", "name": "The Hunted", "date": "2025-01-31"},
+  {"code": "SEA", "name": "High Seas", "date": "2025-06-06"},
+  {"code": "SUP", "name": "Super Slam", "date": "2025-09-26"},
+  {"code": "PEN", "name": "Compendium of Rathe", "date": "2026-02-13"},
+  {"code": "OMN", "name": "Omens of the Third Age", "date": "2026-06-05"},
+  {"code": "Usurp", "name": "Usurp the Shadow Throne", "date": "2026-09-25"},
+  {"code": "Outbreak", "name": "Outbreak", "date": "2027-02-12", "upcoming": true}
+ ]
+}

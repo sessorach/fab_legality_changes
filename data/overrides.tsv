@@ -1,0 +1,12 @@
+# Hand-entered ban/unban events that the fab-cube database hasn't published yet.
+# Same tab-separated columns as fab-cube's banned-cc.csv. build_data.py skips any row
+# fab-cube already has, so these can stay until you tidy up.
+#
+# 2026-10-26 announcement: pending in fab-cube PR #579.
+Unique ID	Card Unique ID	Card Name	Card Pitch	Status Active	Date Announced	Date In Effect	Legality Article
+jjBm8dTzrJRWDrrTFcKwM	M76qpCDkBRTJwCgbD8qWC	Entwine Lightning	1	No	2026-10-26T00:00:00.000Z	2026-10-26T00:00:00.000Z	https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/
+7hpKTqqQDcC9BLnQhRBgm	8GMQWkrqHKDHkWQzg8nJj	Entwine Lightning	2	No	2026-10-26T00:00:00.000Z	2026-10-26T00:00:00.000Z	https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/
+CrKnpmDQjTMwFHdfCtbbQ	JqTFK6frf7P9WngJCg76P	Entwine Lightning	3	No	2026-10-26T00:00:00.000Z	2026-10-26T00:00:00.000Z	https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/
+CQL6pDmqHcFFH9thMKDGH	HDJFD6zmgqHN9jfNNMDCD	Orb-Weaver Spinneret	3	No	2026-10-26T00:00:00.000Z	2026-10-26T00:00:00.000Z	https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/
+CHGWQt8qTdqRWNd9KkGPq	T8Djg7CtcKNrhdbfBCb8t	Orb-Weaver Spinneret	2	No	2026-10-26T00:00:00.000Z	2026-10-26T00:00:00.000Z	https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/
+9qCRNqDnRWRCzNgTqFQCh	dgBPpWggJ6wkFQG8t9Jqc	Traverse the Universe		Yes	2026-10-26T00:00:00.000Z	2026-10-26T00:00:00.000Z	https://fabtcg.com/articles/scheduled-banned-and-restricted-announcement-26-10-26/
