@@ -118,6 +118,8 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blood); }
 #chart .mute { fill: var(--mute); }
 #chart .llabel { fill: var(--ll); }
 #chart .hlabel { fill: var(--hero); }
+#chart .ini { fill: var(--panel); }
+#chart .hero:hover circle:last-child { stroke: var(--ink); stroke-width: 2.5; }
 #chart .guide { stroke: var(--ink); stroke-opacity: .45; stroke-dasharray: 4 4; pointer-events: none; }
 #chart .row, #chart .set, #chart .ll { cursor: pointer; }
 

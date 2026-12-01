@@ -2,7 +2,7 @@
 
 An interactive timeline of every **Flesh and Blood Classic Constructed** ban, suspension and unban, drawn as a Gantt chart against booster set releases, heroes entering the format and Living Legend retirements.
 
-**The overview.** Each card gets a row with a bar for every stretch it spent banned (red) or suspended (amber). Two rows under the cards mark heroes entering CC and heroes retiring to Living Legend. You can search, filter (banned or suspended now, legal again, change pending, ever suspended), and sort by date, time restricted or name. Below the chart sits a full change log in date order.
+**The overview.** Each card gets a row with a bar for every stretch it spent banned (red) or suspended (amber). Two rows under the cards mark heroes entering CC (triangles) and heroes retiring to Living Legend (a small portrait of each hero, cropped from its card art; hover for dates). Signature weapons that went Living Legend aren't drawn. You can search, filter (banned or suspended now, legal again, change pending, ever suspended), and sort by date, time restricted or name. Below the chart sits a full change log in date order.
 
 **One card in detail.** Pick a card from the menu, or click its row, to see its whole history on a timeline:
 
@@ -43,7 +43,7 @@ Everything comes from the community-maintained [fab-cube card database](https://
 | `banned-cc.csv`, `suspended-cc.csv` | Ban and suspension events, one row per card pitch, with announcement date, effective date and article link |
 | `living-legend-cc.csv` | Heroes and weapons retired to Living Legend |
 | `card.csv` | Finding the heroes (adult heroes only, skipping any fab-cube marks as not CC legal) |
-| `card-printing.csv`, `set.csv`, `set-printing.csv` | Each card's and hero's first release date |
+| `card-printing.csv`, `set.csv`, `set-printing.csv` | Each card's and hero's first release date, and each hero's card image link |
 
 A hero counts as legal in CC from its first printing until its Living Legend date. Classic Constructed has no rotation, so every released set stays legal.
 
@@ -70,7 +70,8 @@ fab-cube sometimes trails an announcement by a few days. When that happens, add 
   "heroes": [{                      // every CC hero
     "n": "Briar, Warden of Thorns", "c": "Elemental, Runeblade",   // name, classes and talents
     "d": "2021-09-24", "set": "ELE",                              // first release
-    "ll": "2023-09-22"                                            // Living Legend date, if any
+    "ll": "2023-09-22",                                           // Living Legend date, if any
+    "img": "https://legendstory-production-s3-public.s3.amazonaws.com/…"  // card image
   }]
 }
 ```
@@ -108,9 +109,10 @@ One-time repo settings:
 ## Known gaps
 
 - Hero data is only as current as fab-cube. As of December 2026 fab-cube has no entries for Usurp the Shadow Throne, so heroes from that set don't appear yet. They'll show up on the next weekly rebuild after fab-cube adds them.
+- Hero portraits load straight from Legend Story Studios' public card image host, cropped by one fixed rule (`CROP_*` in `app.js`). A hero whose face sits unusually on its card may look off-centre. If an image can't load, the hero's initials show instead.
 - Set releases are hand-maintained in `data/sets.json`, so new sets need a one-line addition. Outbreak's three-letter code isn't public yet, so its chart label uses the full name for now.
 - This covers Classic Constructed only.
 
 ## Credits
 
-Card legality data from [the-fab-cube/flesh-and-blood-cards](https://github.com/the-fab-cube/flesh-and-blood-cards). Flesh and Blood is a trademark of Legend Story Studios. This is an unofficial fan project, and it isn't affiliated with or endorsed by LSS.
+Card legality data from [the-fab-cube/flesh-and-blood-cards](https://github.com/the-fab-cube/flesh-and-blood-cards). Hero portraits are Legend Story Studios card art, loaded from LSS's card image host. Flesh and Blood is a trademark of Legend Story Studios. This is an unofficial fan project, and it isn't affiliated with or endorsed by LSS.

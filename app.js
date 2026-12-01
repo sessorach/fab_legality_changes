@@ -33,6 +33,11 @@
   const TOP = 58;          // space above the first row for set labels
   const BOTTOM = 30;       // space for year labels
   const RIGHT = 24;
+  const LL_H = 66;         // Living Legend row: hero icons in two lanes
+  const ICON = 24;         // hero icon diameter
+  // Where the face usually sits on a hero card, as fractions of the card:
+  // icon centred at (CROP_X, CROP_Y), icon diameter = CROP_W of the card width.
+  const CROP_X = 0.5, CROP_Y = 0.29, CROP_W = 0.44, CARD_RATIO = 762 / 546;
 
   const $ = (id) => document.getElementById(id);
 
@@ -124,7 +129,7 @@
   let rows = [];        // prepared card rows
   let sets = [];        // booster set releases
   let heroes = [];      // CC heroes: {n, c, d, set, ll?}
-  let llGroups = [];    // Living Legend retirements grouped by date
+  let llHeroes = [];    // heroes retired to Living Legend, by date
   let heroGroups = [];  // hero arrivals grouped by date
   let chartEnd = 0;     // right edge of the time axis
   let pinned = null;    // index of the pinned row, or null
@@ -188,7 +193,7 @@
     const W = Math.max(svg.parentNode.clientWidth, 880);
     const L = W < 1000 ? 190 : 230;                 // label column width
     const showHeroes = $("ll").checked;
-    const H = TOP + (v.length + (showHeroes ? 2 : 0)) * ROW_H + BOTTOM;
+    const H = TOP + (v.length + (showHeroes ? 1 : 0)) * ROW_H + (showHeroes ? LL_H : 0) + BOTTOM;
     const x = (t) => L + ((t - CHART_START) / (chartEnd - CHART_START)) * (W - L - RIGHT);
     const maxChars = L < 200 ? 18 : 21;             // keep names clear of the pitch dots
 
@@ -277,7 +282,7 @@
       const Y1 = TOP + v.length * ROW_H, Y2 = Y1 + ROW_H;
       o += `<line x1="0" x2="${W}" y1="${Y1}" y2="${Y1}" stroke="var(--rule)"/>
             <text class="hlabel" x="12" y="${Y1 + 17}" font-size="14" font-weight="600">Heroes enter</text>
-            <text class="llabel" x="12" y="${Y2 + 17}" font-size="14" font-weight="600">Living Legend</text>`;
+            <text class="llabel" x="12" y="${Y2 + 38}" font-size="14" font-weight="600">Living Legend</text>`;
       heroGroups.forEach((g) => {
         const t = toTime(g.d);
         if (t < CHART_START) return;
@@ -285,11 +290,7 @@
         o += `<g class="ll" data-tip="${esc(`<b>${esc(fmt(g.d))}: heroes enter CC</b><br>${g.n.map(esc).join("<br>")}`)}">
           <path d="M${X} ${Y1 + 5}l7 14h-14z" fill="var(--hero)" stroke="var(--panel)"/></g>`;
       });
-      llGroups.forEach((g) => {
-        const X = x(toTime(g.d));
-        o += `<g class="ll" data-tip="${esc(`<b>${esc(fmt(g.d))}: Living Legend</b><br>${g.n.map(esc).join("<br>")}`)}">
-          <path d="M${X} ${Y2 + 5}l7 8-7 8-7-8z" fill="var(--ll)" stroke="var(--panel)"/></g>`;
-      });
+      o += heroIcons(llHeroes, x, Y2, L, W - RIGHT);
     }
 
     // Today line
@@ -299,6 +300,61 @@
 
     if (!v.length) o += `<text class="mute" x="${L}" y="${TOP + 20}">No cards match.</text>`;
     svg.innerHTML = o;
+  }
+
+  /**
+   * Spread sorted points along a line so neighbours are at least `gap` apart,
+   * keeping their order and staying close to their true positions: points
+   * that would collide form a cluster centred on its members' mean, clamped
+   * to [min, max]. Returns the new positions.
+   */
+  function dodgeShifted(xs, gap, min, max) {
+    const clusters = [];   // {n, base}: base = sum of (x_i - i*gap) over members
+    xs.forEach((x) => {
+      let c = { n: 1, base: x };
+      for (;;) {
+        c.start = Math.min(Math.max(c.base / c.n, min), max - (c.n - 1) * gap);
+        const prev = clusters[clusters.length - 1];
+        if (!prev || prev.start + prev.n * gap <= c.start) break;
+        clusters.pop();
+        // Members of c shift index by prev.n inside the merged cluster.
+        c = { n: prev.n + c.n, base: prev.base + c.base - c.n * prev.n * gap };
+      }
+      clusters.push(c);
+    });
+    return clusters.flatMap((c) => Array.from({ length: c.n }, (_, k) => c.start + k * gap));
+  }
+
+  /**
+   * Living Legend row: a round portrait per hero (cropped from the card art),
+   * in two staggered lanes, each tied to its true date by a short line.
+   * If an image can't load, the hero's initials show instead.
+   */
+  function heroIcons(list, x, Y, left, right) {
+    const r = ICON / 2, gap = (ICON + 3) / 2;
+    const xs = list.map((h) => x(toTime(h.ll)));
+    const placed = dodgeShifted(xs, gap, left + r, right - r);
+    const lanes = [Y + 23, Y + 50];
+    let o = "", lane = 0;
+    list.forEach((h, k) => {
+      if (k && placed[k] - placed[k - 1] < ICON + 3) lane = 1 - lane; else lane = 0;
+      const cx = placed[k], cy = lanes[lane], tx = xs[k];
+      const cw = ICON / CROP_W, ch = cw * CARD_RATIO;
+      const initials = h.n.split(/[\s,]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
+      const tip = `<b>${esc(h.n)}</b><br>${esc(h.c)}<br>Entered CC ${esc(fmt(h.d))}<br>` +
+        `Living Legend ${esc(fmt(h.ll))}<br>${duration(toTime(h.d), toTime(h.ll), false)} in the format`;
+      o += `<g class="ll hero" data-tip="${esc(tip)}">
+        <line x1="${tx}" x2="${cx}" y1="${Y + 6}" y2="${cy - r}" stroke="var(--ll)" stroke-width="1"/>
+        <circle cx="${tx}" cy="${Y + 5}" r="2" fill="var(--ll)"/>
+        <clipPath id="hc${k}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--ll)"/>
+        <text x="${cx}" y="${cy + 4}" font-size="10" font-weight="700" text-anchor="middle" class="ini">${esc(initials)}</text>
+        ${h.img ? `<image href="${safeUrl(h.img)}" x="${cx - CROP_X * cw}" y="${cy - CROP_Y * ch}" width="${cw}" height="${ch}"
+            preserveAspectRatio="none" clip-path="url(#hc${k})"/>` : ""}
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ll)" stroke-width="1.5"/>
+      </g>`;
+    });
+    return o;
   }
 
   // ----- Tooltip -----------------------------------------------------------
@@ -508,7 +564,7 @@
     $("k-now").textContent = rows.filter((r) => restrictedToday(r, "b")).length;
     $("k-total").textContent = new Set(rows.map((r) => r.n)).size;
     $("k-heroes").textContent = heroesOn(TODAY).length;
-    $("k-ll").textContent = ll.length;
+    $("k-ll").textContent = heroes.filter((h) => h.ll && h.ll <= TODAY).length;
 
     // Longest single ban, ended or ongoing (capped at today)
     let best = null;
@@ -565,7 +621,7 @@
       rows = prepare(bans.bans);
       sets = [...setData.sets].sort((a, b) => a.date.localeCompare(b.date));
       heroes = bans.heroes || [];
-      llGroups = groupByDate(bans.ll, (x) => x.d);
+      llHeroes = heroes.filter((h) => h.ll).sort((a, b) => a.ll.localeCompare(b.ll) || a.n.localeCompare(b.n));
       heroGroups = groupByDate(heroes, (h) => h.d);
 
       // Axis runs to about three months past the latest date we know about

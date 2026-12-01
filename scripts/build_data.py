@@ -147,6 +147,25 @@ def build_intervals(rows: list[dict], kind: str, intervals: dict, meta: dict) ->
                 print(f"warning: {what} end with no open {what}: {r['Card Name']} {effective}", file=sys.stderr)
 
 
+def hero_images(printings: list[dict], card_first: dict) -> dict:
+    """
+    card uid -> card image URL (LSS's own card image host), for the chart's
+    hero icons. Prefers a printing from the card's first set with the
+    standard art, so the icon matches what players first saw.
+    """
+    best: dict[str, tuple] = {}
+    for p in printings:
+        url, uid = p.get("Image URL", "").strip(), p["Card Unique ID"]
+        if not url.startswith("https://"):
+            continue
+        first_set = card_first.get(uid, ("", ""))[1]
+        # Lower is better: first set, standard art, not the back of a card
+        rank = (p["Set ID"] != first_set, bool(p.get("Art Variations", "").strip()), "_BACK" in url)
+        if uid not in best or rank < best[uid][0]:
+            best[uid] = (rank, url)
+    return {uid: url for uid, (rank, url) in best.items()}
+
+
 def release_dates(printings: list[dict], sets: list[dict], set_printings: list[dict]) -> tuple[dict, dict]:
     """
     Returns
@@ -169,13 +188,13 @@ def release_dates(printings: list[dict], sets: list[dict], set_printings: list[d
     return set_dates, card_first
 
 
-def build_heroes(cards: list[dict], card_first: dict, living_legends: list[dict]) -> list[dict]:
+def build_heroes(cards: list[dict], card_first: dict, images: dict, living_legends: list[dict]) -> list[dict]:
     """
     Every hero that can be played in Classic Constructed: adult heroes only
     (young heroes are Blitz-sized), skipping anything fab-cube marks as not
     CC legal and special heroes with no dated printing (e.g. event-only ones).
     Each entry: n name, c classes/talents, d first release, set first set,
-    ll Living Legend effective date (absent while still legal).
+    ll Living Legend effective date (absent while still legal), img card image URL.
     """
     ll_date = {r["Card Name"]: day(r["Date In Effect"]) for r in living_legends}
     out = []
@@ -189,6 +208,8 @@ def build_heroes(cards: list[dict], card_first: dict, living_legends: list[dict]
         h = {"n": c["Name"], "c": ", ".join(t for t in types if t != "Hero"), "d": first[0], "set": first[1]}
         if c["Name"] in ll_date:
             h["ll"] = ll_date[c["Name"]]
+        if c["Unique ID"] in images:
+            h["img"] = images[c["Unique ID"]]
         out.append(h)
     out.sort(key=lambda h: (h["d"], h["n"]))
     return out
@@ -245,7 +266,8 @@ def main() -> int:
     suspended = load(SUSPENDED_FILE)
     living_legends = load(LL_FILE)
     cards = load(CARD_FILE)
-    set_dates, card_first = release_dates(load(PRINTING_FILE), load(SET_FILE), load(SET_PRINTING_FILE))
+    printings = load(PRINTING_FILE)
+    set_dates, card_first = release_dates(printings, load(SET_FILE), load(SET_PRINTING_FILE))
 
     # Merge overrides, skipping any event upstream already records.
     seen = {event_key(r) for r in banned}
@@ -271,7 +293,7 @@ def main() -> int:
              for r in living_legends),
             key=lambda x: (x["d"], x["n"]),
         ),
-        "heroes": build_heroes(cards, card_first, living_legends),
+        "heroes": build_heroes(cards, card_first, hero_images(printings, card_first), living_legends),
     }
 
     # Only bump the "updated" stamp when the actual data changed.
