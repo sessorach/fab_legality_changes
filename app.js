@@ -33,11 +33,13 @@
   const TOP = 58;          // space above the first row for set labels
   const BOTTOM = 30;       // space for year labels
   const RIGHT = 24;
-  const LL_H = 66;         // Living Legend row: hero icons in two lanes
-  const ICON = 24;         // hero icon diameter
-  // Where the face usually sits on a hero card, as fractions of the card:
-  // icon centred at (CROP_X, CROP_Y), icon diameter = CROP_W of the card width.
-  const CROP_X = 0.5, CROP_Y = 0.29, CROP_W = 0.44, CARD_RATIO = 762 / 546;
+  // Hero rows: round portraits (data/portraits, made by build_data.py),
+  // staggered across lanes so heroes with close dates don't overlap.
+  const ICON = 20;         // portrait diameter
+  const LANE = 23;         // vertical step between lanes
+  const ENTER_LANES = 3;   // heroes enter in batches with each set
+  const LL_LANES = 2;
+  const laneRowH = (n) => 12 + n * LANE;
 
   const $ = (id) => document.getElementById(id);
 
@@ -130,7 +132,7 @@
   let sets = [];        // booster set releases
   let heroes = [];      // CC heroes: {n, c, d, set, ll?}
   let llHeroes = [];    // heroes retired to Living Legend, by date
-  let heroGroups = [];  // hero arrivals grouped by date
+  let enterHeroes = []; // heroes entering CC on the chart, by date
   let chartEnd = 0;     // right edge of the time axis
   let pinned = null;    // index of the pinned row, or null
 
@@ -193,7 +195,7 @@
     const W = Math.max(svg.parentNode.clientWidth, 880);
     const L = W < 1000 ? 190 : 230;                 // label column width
     const showHeroes = $("ll").checked;
-    const H = TOP + (v.length + (showHeroes ? 1 : 0)) * ROW_H + (showHeroes ? LL_H : 0) + BOTTOM;
+    const H = TOP + v.length * ROW_H + (showHeroes ? laneRowH(ENTER_LANES) + laneRowH(LL_LANES) : 0) + BOTTOM;
     const x = (t) => L + ((t - CHART_START) / (chartEnd - CHART_START)) * (W - L - RIGHT);
     const maxChars = L < 200 ? 18 : 21;             // keep names clear of the pitch dots
 
@@ -277,20 +279,15 @@
       o += `</g>`;
     });
 
-    // Hero rows: arrivals (triangles) and Living Legend retirements (diamonds)
+    // Hero rows: portraits of heroes entering CC, then retiring to Living Legend
     if (showHeroes) {
-      const Y1 = TOP + v.length * ROW_H, Y2 = Y1 + ROW_H;
+      const Y1 = TOP + v.length * ROW_H, Y2 = Y1 + laneRowH(ENTER_LANES);
       o += `<line x1="0" x2="${W}" y1="${Y1}" y2="${Y1}" stroke="var(--rule)"/>
-            <text class="hlabel" x="12" y="${Y1 + 17}" font-size="14" font-weight="600">Heroes enter</text>
-            <text class="llabel" x="12" y="${Y2 + 38}" font-size="14" font-weight="600">Living Legend</text>`;
-      heroGroups.forEach((g) => {
-        const t = toTime(g.d);
-        if (t < CHART_START) return;
-        const X = x(t);
-        o += `<g class="ll" data-tip="${esc(`<b>${esc(fmt(g.d))}: heroes enter CC</b><br>${g.n.map(esc).join("<br>")}`)}">
-          <path d="M${X} ${Y1 + 5}l7 14h-14z" fill="var(--hero)" stroke="var(--panel)"/></g>`;
-      });
-      o += heroIcons(llHeroes, x, Y2, L, W - RIGHT);
+            <line x1="0" x2="${W}" y1="${Y2}" y2="${Y2}" stroke="var(--rule)" stroke-dasharray="2 4"/>
+            <text class="hlabel" x="12" y="${Y1 + laneRowH(ENTER_LANES) / 2 + 5}" font-size="14" font-weight="600">Heroes enter</text>
+            <text class="llabel" x="12" y="${Y2 + laneRowH(LL_LANES) / 2 + 5}" font-size="14" font-weight="600">Living Legend</text>`;
+      o += heroIcons(enterHeroes, "d", "enter", ENTER_LANES, x, Y1, L, W - RIGHT);
+      o += heroIcons(llHeroes, "ll", "ll", LL_LANES, x, Y2, L, W - RIGHT);
     }
 
     // Today line
@@ -326,32 +323,33 @@
   }
 
   /**
-   * Living Legend row: a round portrait per hero (cropped from the card art),
-   * in two staggered lanes, each tied to its true date by a short line.
-   * If an image can't load, the hero's initials show instead.
+   * A hero row: a round portrait per hero at its date (`key` is "d" for
+   * entering CC, "ll" for Living Legend). Heroes with close dates zig-zag
+   * across `lanes` lanes and spread sideways, each tied to its true date by
+   * a short line. Heroes without a portrait show their initials.
    */
-  function heroIcons(list, x, Y, left, right) {
-    const r = ICON / 2, gap = (ICON + 3) / 2;
-    const xs = list.map((h) => x(toTime(h.ll)));
+  function heroIcons(list, key, cls, lanes, x, Y, left, right) {
+    const r = ICON / 2, step = ICON + 3, gap = step / lanes;
+    const xs = list.map((h) => x(toTime(h[key])));
     const placed = dodgeShifted(xs, gap, left + r, right - r);
-    const lanes = [Y + 23, Y + 50];
     let o = "", lane = 0;
     list.forEach((h, k) => {
-      if (k && placed[k] - placed[k - 1] < ICON + 3) lane = 1 - lane; else lane = 0;
-      const cx = placed[k], cy = lanes[lane], tx = xs[k];
-      const cw = ICON / CROP_W, ch = cw * CARD_RATIO;
+      lane = k && placed[k] - placed[k - 1] < step ? (lane + 1) % lanes : 0;
+      const cx = placed[k], cy = Y + 8 + r + lane * LANE, tx = xs[k];
       const initials = h.n.split(/[\s,]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
+      const end = h.ll ? toTime(h.ll) : NOW;
       const tip = `<b>${esc(h.n)}</b><br>${esc(h.c)}<br>Entered CC ${esc(fmt(h.d))}<br>` +
-        `Living Legend ${esc(fmt(h.ll))}<br>${duration(toTime(h.d), toTime(h.ll), false)} in the format`;
-      o += `<g class="ll hero" data-tip="${esc(tip)}">
-        <line x1="${tx}" x2="${cx}" y1="${Y + 6}" y2="${cy - r}" stroke="var(--ll)" stroke-width="1"/>
-        <circle cx="${tx}" cy="${Y + 5}" r="2" fill="var(--ll)"/>
-        <clipPath id="hc${k}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--ll)"/>
-        <text x="${cx}" y="${cy + 4}" font-size="10" font-weight="700" text-anchor="middle" class="ini">${esc(initials)}</text>
-        ${h.img ? `<image href="${safeUrl(h.img)}" x="${cx - CROP_X * cw}" y="${cy - CROP_Y * ch}" width="${cw}" height="${ch}"
-            preserveAspectRatio="none" clip-path="url(#hc${k})"/>` : ""}
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ll)" stroke-width="1.5"/>
+        (h.ll ? `Living Legend ${esc(fmt(h.ll))}` : "Still legal") +
+        `<br>${duration(toTime(h.d), end, false)} in the format${h.ll ? "" : " so far"}`;
+      const id = `hc-${cls}-${k}`;
+      o += `<g class="ll hero ${cls}" data-tip="${esc(tip)}">
+        <line x1="${tx}" x2="${cx}" y1="${Y + 4}" y2="${cy - r}" class="lead"/>
+        <circle cx="${tx}" cy="${Y + 4}" r="2" class="pin"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" class="bg"/>
+        <text x="${cx}" y="${cy + 3.5}" font-size="9" font-weight="700" text-anchor="middle" class="ini">${esc(initials)}</text>
+        ${h.pic ? `<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+          <image href="${esc(h.pic)}" x="${cx - r}" y="${cy - r}" width="${ICON}" height="${ICON}" clip-path="url(#${id})"/>` : ""}
+        <circle cx="${cx}" cy="${cy}" r="${r}" class="ring"/>
       </g>`;
     });
     return o;
@@ -605,12 +603,6 @@
 
   // ----- Boot --------------------------------------------------------------
 
-  function groupByDate(list, dateOf) {
-    const byDate = {};
-    list.forEach((x) => { const d = dateOf(x); (byDate[d] = byDate[d] || { d, n: [] }).n.push(x.n); });
-    return Object.values(byDate).sort((a, b) => a.d.localeCompare(b.d));
-  }
-
   async function init() {
     try {
       const [bans, setData] = await Promise.all([
@@ -622,7 +614,7 @@
       sets = [...setData.sets].sort((a, b) => a.date.localeCompare(b.date));
       heroes = bans.heroes || [];
       llHeroes = heroes.filter((h) => h.ll).sort((a, b) => a.ll.localeCompare(b.ll) || a.n.localeCompare(b.n));
-      heroGroups = groupByDate(heroes, (h) => h.d);
+      enterHeroes = heroes.filter((h) => toTime(h.d) >= CHART_START);
 
       // Axis runs to about three months past the latest date we know about
       const latest = Math.max(NOW, ...sets.map((s) => toTime(s.date)),

@@ -118,8 +118,14 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blood); }
 #chart .mute { fill: var(--mute); }
 #chart .llabel { fill: var(--ll); }
 #chart .hlabel { fill: var(--hero); }
+/* Hero portraits: green for entering CC, slate for Living Legend */
+#chart .hero { --c: var(--ll); }
+#chart .hero.enter { --c: var(--hero); }
+#chart .hero .lead { stroke: var(--c); stroke-width: 1; }
+#chart .hero .pin, #chart .hero .bg { fill: var(--c); }
+#chart .hero .ring { fill: none; stroke: var(--c); stroke-width: 1.5; }
+#chart .hero:hover .ring { stroke: var(--ink); stroke-width: 2.5; }
 #chart .ini { fill: var(--panel); }
-#chart .hero:hover circle:last-child { stroke: var(--ink); stroke-width: 2.5; }
 #chart .guide { stroke: var(--ink); stroke-opacity: .45; stroke-dasharray: 4 4; pointer-events: none; }
 #chart .row, #chart .set, #chart .ll { cursor: pointer; }
 

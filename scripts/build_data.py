@@ -20,17 +20,21 @@ What this script does
    histories into a single chart row (e.g. "Bonds of Ancestry" Yellow + Blue).
 4. Lists every Classic Constructed hero with its first release date and, if
    it has one, its Living Legend date.
-5. Checks the hand-maintained data/sets.json dates against fab-cube.
-6. Writes data/bans.json, which index.html loads at runtime.
+5. Makes a small round-ready portrait for each hero, cropped from its card
+   art, in data/portraits/. Existing portraits are kept, so each image is
+   only downloaded once. Needs Pillow; without it, this step is skipped and
+   the page shows initials for heroes that have no portrait yet.
+6. Checks the hand-maintained data/sets.json dates against fab-cube.
+7. Writes data/bans.json, which index.html loads at runtime.
 
 Usage
 -----
     python3 scripts/build_data.py                  # pull from fab-cube's develop branch
     python3 scripts/build_data.py --ref main       # pull from another branch, tag or commit
     python3 scripts/build_data.py --source-dir DIR # read local CSVs instead of downloading
+    python3 scripts/build_data.py --redo-portraits # re-crop every portrait (after changing CROP)
 
-Stdlib only, so it runs anywhere Python 3.9+ does (including GitHub Actions)
-without a requirements file.
+Stdlib only apart from the optional Pillow (pip install pillow) for portraits.
 """
 
 from __future__ import annotations
@@ -50,6 +54,14 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "data" / "bans.json"
 OVERRIDES_FILE = ROOT / "data" / "overrides.tsv"
 SETS_FILE = ROOT / "data" / "sets.json"
+PORTRAIT_DIR = ROOT / "data" / "portraits"
+
+# Portrait crop, as fractions of the card image: a square centred on
+# (x, y), with sides `w` of the card width. On LSS hero cards that's the
+# hero's head and shoulders. Add a name to CROP_OVERRIDES if one looks off.
+CROP = {"x": 0.5, "y": 0.29, "w": 0.44}
+CROP_OVERRIDES: dict[str, dict] = {}
+PORTRAIT_PX = 64          # saved size; shown at about 20-24 px, so sharp on 2x screens
 
 # fab-cube publishes English CSVs under this path. Their default branch is
 # "develop"; "main" lags behind, so develop is the sensible default.
@@ -215,6 +227,46 @@ def build_heroes(cards: list[dict], card_first: dict, images: dict, living_legen
     return out
 
 
+def slug(name: str) -> str:
+    """'Lexi, Livewire' -> 'lexi-livewire', for portrait file names."""
+    out = "".join(c if c.isalnum() else "-" for c in name.lower())
+    return "-".join(part for part in out.split("-") if part)
+
+
+def make_portraits(heroes: list[dict], redo: bool) -> None:
+    """
+    Download each hero's card image once and save a square crop of the face
+    as data/portraits/<slug>.webp, then point the hero's `pic` at it.
+    """
+    try:
+        from PIL import Image
+    except ImportError:
+        print("warning: Pillow not installed, skipping new portraits (pip install pillow)", file=sys.stderr)
+        Image = None
+
+    PORTRAIT_DIR.mkdir(parents=True, exist_ok=True)
+    made = 0
+    for h in heroes:
+        path = PORTRAIT_DIR / f"{slug(h['n'])}.webp"
+        if Image and h.get("img") and (redo or not path.exists()):
+            try:
+                with urllib.request.urlopen(h["img"], timeout=60) as resp:
+                    card = Image.open(io.BytesIO(resp.read())).convert("RGB")
+                c = {**CROP, **CROP_OVERRIDES.get(h["n"], {})}
+                w, ht = card.size
+                half = c["w"] * w / 2
+                box = (round(c["x"] * w - half), round(c["y"] * ht - half),
+                       round(c["x"] * w + half), round(c["y"] * ht + half))
+                card.crop(box).resize((PORTRAIT_PX, PORTRAIT_PX), Image.LANCZOS).save(path, "WEBP", quality=82)
+                made += 1
+            except Exception as err:  # one bad image shouldn't stop the data build
+                print(f"warning: no portrait for {h['n']}: {err}", file=sys.stderr)
+        if path.exists():
+            h["pic"] = f"data/portraits/{path.name}"
+    if made:
+        print(f"made {made} portrait(s)", file=sys.stderr)
+
+
 def check_sets(set_dates: dict) -> None:
     """Warn when a hand-entered date in data/sets.json disagrees with fab-cube."""
     if not SETS_FILE.exists():
@@ -259,6 +311,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ref", default="develop", help="fab-cube branch, tag or commit (default: develop)")
     ap.add_argument("--source-dir", type=Path, help="read CSVs from this folder instead of downloading")
+    ap.add_argument("--redo-portraits", action="store_true", help="re-crop every hero portrait")
     args = ap.parse_args()
 
     load = lambda name: fetch(name, args.ref, args.source_dir)
@@ -295,6 +348,7 @@ def main() -> int:
         ),
         "heroes": build_heroes(cards, card_first, hero_images(printings, card_first), living_legends),
     }
+    make_portraits(payload["heroes"], args.redo_portraits)
 
     # Only bump the "updated" stamp when the actual data changed.
     previous = json.loads(OUT_FILE.read_text(encoding="utf-8")) if OUT_FILE.exists() else {}

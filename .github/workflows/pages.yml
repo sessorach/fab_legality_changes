@@ -32,6 +32,7 @@ jobs:
           mkdir -p _site/data
           cp index.html styles.css app.js _site/
           cp data/bans.json data/sets.json _site/data/
+          cp -r data/portraits _site/data/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

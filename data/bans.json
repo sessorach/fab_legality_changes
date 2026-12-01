@@ -1229,28 +1229,32 @@
    "c": "Guardian",
    "d": "2019-10-11",
    "set": "BVO",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/BVO001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/BVO001.webp",
+   "pic": "data/portraits/bravo-showstopper.webp"
   },
   {
    "n": "Dorinthea Ironsong",
    "c": "Warrior",
    "d": "2019-10-11",
    "set": "TEA",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/TEA001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/TEA001.webp",
+   "pic": "data/portraits/dorinthea-ironsong.webp"
   },
   {
    "n": "Katsu, the Wanderer",
    "c": "Ninja",
    "d": "2019-10-11",
    "set": "KSU",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/KSU001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/KSU001.webp",
+   "pic": "data/portraits/katsu-the-wanderer.webp"
   },
   {
    "n": "Rhinar, Reckless Rampage",
    "c": "Brute",
    "d": "2019-10-11",
    "set": "RNR",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/RNR001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/RNR001.webp",
+   "pic": "data/portraits/rhinar-reckless-rampage.webp"
   },
   {
    "n": "Azalea, Ace in the Hole",
@@ -1258,7 +1262,8 @@
    "d": "2020-03-27",
    "set": "ARC",
    "ll": "2025-07-18",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC038.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC038.webp",
+   "pic": "data/portraits/azalea-ace-in-the-hole.webp"
   },
   {
    "n": "Dash, Inventor Extraordinaire",
@@ -1266,7 +1271,8 @@
    "d": "2020-03-27",
    "set": "ARC",
    "ll": "2025-07-11",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC001.webp",
+   "pic": "data/portraits/dash-inventor-extraordinaire.webp"
   },
   {
    "n": "Kano, Dracai of Aether",
@@ -1274,7 +1280,8 @@
    "d": "2020-03-27",
    "set": "ARC",
    "ll": "2025-12-19",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC113.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC113.webp",
+   "pic": "data/portraits/kano-dracai-of-aether.webp"
   },
   {
    "n": "Viserai, Rune Blood",
@@ -1282,7 +1289,8 @@
    "d": "2020-03-27",
    "set": "ARC",
    "ll": "2025-02-28",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC075.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ARC075.webp",
+   "pic": "data/portraits/viserai-rune-blood.webp"
   },
   {
    "n": "Chane, Bound by Shadow",
@@ -1290,14 +1298,16 @@
    "d": "2021-05-07",
    "set": "MON",
    "ll": "2022-06-24",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON153.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON153.webp",
+   "pic": "data/portraits/chane-bound-by-shadow.webp"
   },
   {
    "n": "Levia, Shadowborn Abomination",
    "c": "Shadow, Brute",
    "d": "2021-05-07",
    "set": "MON",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON119.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON119.webp",
+   "pic": "data/portraits/levia-shadowborn-abomination.webp"
   },
   {
    "n": "Prism, Sculptor of Arc Light",
@@ -1305,14 +1315,16 @@
    "d": "2021-05-07",
    "set": "MON",
    "ll": "2022-08-30",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON001.webp",
+   "pic": "data/portraits/prism-sculptor-of-arc-light.webp"
   },
   {
    "n": "Ser Boltyn, Breaker of Dawn",
    "c": "Light, Warrior",
    "d": "2021-05-07",
    "set": "MON",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON029.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MON029.webp",
+   "pic": "data/portraits/ser-boltyn-breaker-of-dawn.webp"
   },
   {
    "n": "Briar, Warden of Thorns",
@@ -1320,7 +1332,8 @@
    "d": "2021-09-24",
    "set": "ELE",
    "ll": "2023-09-22",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ELE062.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ELE062.webp",
+   "pic": "data/portraits/briar-warden-of-thorns.webp"
   },
   {
    "n": "Lexi, Livewire",
@@ -1328,7 +1341,8 @@
    "d": "2021-09-24",
    "set": "ELE",
    "ll": "2023-11-06",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ELE031.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ELE031.webp",
+   "pic": "data/portraits/lexi-livewire.webp"
   },
   {
    "n": "Oldhim, Grandfather of Eternity",
@@ -1336,7 +1350,8 @@
    "d": "2021-09-24",
    "set": "ELE",
    "ll": "2023-07-07",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ELE001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ELE001.webp",
+   "pic": "data/portraits/oldhim-grandfather-of-eternity.webp"
   },
   {
    "n": "Bravo, Star of the Show",
@@ -1344,7 +1359,8 @@
    "d": "2022-02-04",
    "set": "EVR",
    "ll": "2022-06-24",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVR017.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVR017.webp",
+   "pic": "data/portraits/bravo-star-of-the-show.webp"
   },
   {
    "n": "Dromai, Ash Artist",
@@ -1352,7 +1368,8 @@
    "d": "2022-06-24",
    "set": "UPR",
    "ll": "2024-04-19",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/UPR001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/UPR001.webp",
+   "pic": "data/portraits/dromai-ash-artist.webp"
   },
   {
    "n": "Fai, Rising Rebellion",
@@ -1360,7 +1377,8 @@
    "d": "2022-06-24",
    "set": "UPR",
    "ll": "2026-10-23",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/UPR044.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/UPR044.webp",
+   "pic": "data/portraits/fai-rising-rebellion.webp"
   },
   {
    "n": "Iyslander, Stormbind",
@@ -1368,28 +1386,32 @@
    "d": "2022-06-24",
    "set": "UPR",
    "ll": "2023-12-01",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/UPR102.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/UPR102.webp",
+   "pic": "data/portraits/iyslander-stormbind.webp"
   },
   {
    "n": "Arakni, Huntsman",
    "c": "Assassin",
    "d": "2022-11-11",
    "set": "DYN",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/DYN113.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/DYN113.webp",
+   "pic": "data/portraits/arakni-huntsman.webp"
   },
   {
    "n": "Riptide, Lurker of the Deep",
    "c": "Ranger",
    "d": "2023-03-24",
    "set": "OUT",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OUT091.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OUT091.webp",
+   "pic": "data/portraits/riptide-lurker-of-the-deep.webp"
   },
   {
    "n": "Uzuri, Switchblade",
    "c": "Assassin",
    "d": "2023-03-24",
    "set": "OUT",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OUT001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OUT001.webp",
+   "pic": "data/portraits/uzuri-switchblade.webp"
   },
   {
    "n": "Prism, Awakener of Sol",
@@ -1397,14 +1419,16 @@
    "d": "2023-07-23",
    "set": "DTD",
    "ll": "2026-07-03",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/DTD001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/DTD001.webp",
+   "pic": "data/portraits/prism-awakener-of-sol.webp"
   },
   {
    "n": "Vynnset, Iron Maiden",
    "c": "Shadow, Runeblade",
    "d": "2023-07-23",
    "set": "DTD",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/DTD133.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/DTD133.webp",
+   "pic": "data/portraits/vynnset-iron-maiden.webp"
   },
   {
    "n": "Dash I/O",
@@ -1412,28 +1436,32 @@
    "d": "2023-10-06",
    "set": "EVO",
    "ll": "2026-10-16",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVO001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVO001.webp",
+   "pic": "data/portraits/dash-i-o.webp"
   },
   {
    "n": "Maxx 'The Hype' Nitro",
    "c": "Mechanologist",
    "d": "2023-10-06",
    "set": "EVO",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVO004.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVO004.webp",
+   "pic": "data/portraits/maxx-the-hype-nitro.webp"
   },
   {
    "n": "Teklovossen, Esteemed Magnate",
    "c": "Mechanologist",
    "d": "2023-10-06",
    "set": "EVO",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVO007.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/EVO007.webp",
+   "pic": "data/portraits/teklovossen-esteemed-magnate.webp"
   },
   {
    "n": "Betsy, Skin in the Game",
    "c": "Guardian",
    "d": "2024-02-02",
    "set": "HVY",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY045.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY045.webp",
+   "pic": "data/portraits/betsy-skin-in-the-game.webp"
   },
   {
    "n": "Kassai of the Golden Sand",
@@ -1441,7 +1469,8 @@
    "d": "2024-02-02",
    "set": "HVY",
    "ll": "2026-10-16",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY090.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY090.webp",
+   "pic": "data/portraits/kassai-of-the-golden-sand.webp"
   },
   {
    "n": "Kayo, Armed and Dangerous",
@@ -1449,14 +1478,16 @@
    "d": "2024-02-02",
    "set": "HVY",
    "ll": "2026-03-13",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY001.webp",
+   "pic": "data/portraits/kayo-armed-and-dangerous.webp"
   },
   {
    "n": "Olympia, Prized Fighter",
    "c": "Warrior",
    "d": "2024-02-02",
    "set": "HVY",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY092.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY092.webp",
+   "pic": "data/portraits/olympia-prized-fighter.webp"
   },
   {
    "n": "Victor Goldmane, High and Mighty",
@@ -1464,7 +1495,8 @@
    "d": "2024-02-02",
    "set": "HVY",
    "ll": "2026-07-10",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY047.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HVY047.webp",
+   "pic": "data/portraits/victor-goldmane-high-and-mighty.webp"
   },
   {
    "n": "Enigma, Ledger of Ancestry",
@@ -1472,7 +1504,8 @@
    "d": "2024-05-31",
    "set": "MST",
    "ll": "2025-04-25",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MST025.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MST025.webp",
+   "pic": "data/portraits/enigma-ledger-of-ancestry.webp"
   },
   {
    "n": "Nuu, Alluring Desire",
@@ -1480,7 +1513,8 @@
    "d": "2024-05-31",
    "set": "MST",
    "ll": "2025-06-20",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MST001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MST001.webp",
+   "pic": "data/portraits/nuu-alluring-desire.webp"
   },
   {
    "n": "Zen, Tamer of Purpose",
@@ -1488,7 +1522,8 @@
    "d": "2024-05-31",
    "set": "MST",
    "ll": "2025-04-25",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MST046.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MST046.webp",
+   "pic": "data/portraits/zen-tamer-of-purpose.webp"
   },
   {
    "n": "Aurora, Shooting Star",
@@ -1496,7 +1531,8 @@
    "d": "2024-09-20",
    "set": "ROS",
    "ll": "2025-05-09",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS007.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS007.webp",
+   "pic": "data/portraits/aurora-shooting-star.webp"
   },
   {
    "n": "Florian, Rotwood Harbinger",
@@ -1504,7 +1540,8 @@
    "d": "2024-09-20",
    "set": "ROS",
    "ll": "2026-01-23",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS001.webp",
+   "pic": "data/portraits/florian-rotwood-harbinger.webp"
   },
   {
    "n": "Oscilio, Constella Intelligence",
@@ -1512,7 +1549,8 @@
    "d": "2024-09-20",
    "set": "ROS",
    "ll": "2026-10-16",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS019.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS019.webp",
+   "pic": "data/portraits/oscilio-constella-intelligence.webp"
   },
   {
    "n": "Verdance, Thorn of the Rose",
@@ -1520,21 +1558,24 @@
    "d": "2024-09-20",
    "set": "ROS",
    "ll": "2026-03-20",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS013.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ROS013.webp",
+   "pic": "data/portraits/verdance-thorn-of-the-rose.webp"
   },
   {
    "n": "Jarl Vetreiði",
    "c": "Elemental, Guardian",
    "d": "2024-11-29",
    "set": "AJV",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AJV001-RF.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AJV001-RF.webp",
+   "pic": "data/portraits/jarl-vetreiði.webp"
   },
   {
    "n": "Arakni, 5L!p3d 7hRu 7h3 cR4X",
    "c": "Chaos, Assassin",
    "d": "2025-01-31",
    "set": "HNT",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT261-MV.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT261-MV.webp",
+   "pic": "data/portraits/arakni-5l-p3d-7hru-7h3-cr4x.webp"
   },
   {
    "n": "Arakni, Marionette",
@@ -1542,7 +1583,8 @@
    "d": "2025-01-31",
    "set": "HNT",
    "ll": "2026-10-23",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT001.webp",
+   "pic": "data/portraits/arakni-marionette.webp"
   },
   {
    "n": "Cindra, Dracai of Retribution",
@@ -1550,112 +1592,128 @@
    "d": "2025-01-31",
    "set": "HNT",
    "ll": "2026-10-30",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT054.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT054.webp",
+   "pic": "data/portraits/cindra-dracai-of-retribution.webp"
   },
   {
    "n": "Fang, Dracai of Blades",
    "c": "Royal, Draconic, Warrior",
    "d": "2025-01-31",
    "set": "HNT",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT098.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/HNT098.webp",
+   "pic": "data/portraits/fang-dracai-of-blades.webp"
   },
   {
    "n": "Gravy Bones, Shipwrecked Looter",
    "c": "Pirate, Necromancer",
    "d": "2025-05-30",
    "set": "AGB",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AGB001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AGB001.webp",
+   "pic": "data/portraits/gravy-bones-shipwrecked-looter.webp"
   },
   {
    "n": "Marlynn, Treasure Hunter",
    "c": "Pirate, Ranger",
    "d": "2025-06-06",
    "set": "SEA",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SEA082.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SEA082.webp",
+   "pic": "data/portraits/marlynn-treasure-hunter.webp"
   },
   {
    "n": "Puffin, Hightail",
    "c": "Pirate, Mechanologist",
    "d": "2025-06-06",
    "set": "SEA",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SEA001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SEA001.webp",
+   "pic": "data/portraits/puffin-hightail.webp"
   },
   {
    "n": "Ira, Scarlet Revenger",
    "c": "Ninja",
    "d": "2025-07-11",
    "set": "ASR",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ASR001-RF.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/ASR001-RF.webp",
+   "pic": "data/portraits/ira-scarlet-revenger.webp"
   },
   {
    "n": "Valda, Seismic Impact",
    "c": "Guardian",
    "d": "2025-08-08",
    "set": "MPG",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MPG001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/MPG001.webp",
+   "pic": "data/portraits/valda-seismic-impact.webp"
   },
   {
    "n": "Pleiades, Superstar",
    "c": "Revered, Guardian",
    "d": "2025-09-19",
    "set": "APS",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/APS001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/APS001.webp",
+   "pic": "data/portraits/pleiades-superstar.webp"
   },
   {
    "n": "Kayo, Underhanded Cheat",
    "c": "Reviled, Brute",
    "d": "2025-09-26",
    "set": "SUP",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SUP063.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SUP063.webp",
+   "pic": "data/portraits/kayo-underhanded-cheat.webp"
   },
   {
    "n": "Lyath Goldmane, Vile Savant",
    "c": "Reviled, Guardian",
    "d": "2025-09-26",
    "set": "SUP",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SUP071.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SUP071.webp",
+   "pic": "data/portraits/lyath-goldmane-vile-savant.webp"
   },
   {
    "n": "Tuffnut, Bumbling Hulkster",
    "c": "Revered, Brute",
    "d": "2025-09-26",
    "set": "SUP",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SUP001.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/SUP001.webp",
+   "pic": "data/portraits/tuffnut-bumbling-hulkster.webp"
   },
   {
    "n": "Hala, Bladesaint of the Vow",
    "c": "Warrior",
    "d": "2026-04-17",
    "set": "AHA",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AHA001-RF.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AHA001-RF.webp",
+   "pic": "data/portraits/hala-bladesaint-of-the-vow.webp"
   },
   {
    "n": "Zyggy Starlight",
    "c": "Lightning, Illusionist",
    "d": "2026-05-29",
    "set": "AZS",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AZS001-RF.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AZS001-RF.webp",
+   "pic": "data/portraits/zyggy-starlight.webp"
   },
   {
    "n": "Aurora, Legacy of Tempest",
    "c": "Lightning, Runeblade",
    "d": "2026-06-05",
    "set": "OMN",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OMN047.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OMN047.webp",
+   "pic": "data/portraits/aurora-legacy-of-tempest.webp"
   },
   {
    "n": "Oscilio, Forked Continuum",
    "c": "Lightning, Wizard",
    "d": "2026-06-05",
    "set": "OMN",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OMN094.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/OMN094.webp",
+   "pic": "data/portraits/oscilio-forked-continuum.webp"
   },
   {
    "n": "Dr. Mortimer, Blight of the Pits",
    "c": "Assassin",
    "d": "2026-11-14",
    "set": "AMO",
-   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AMO001-RF.webp"
+   "img": "https://legendstory-production-s3-public.s3.amazonaws.com/media/cards/large/AMO001-RF.webp",
+   "pic": "data/portraits/dr-mortimer-blight-of-the-pits.webp"
   }
  ]
 }

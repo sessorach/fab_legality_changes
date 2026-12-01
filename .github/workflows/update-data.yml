@@ -26,7 +26,9 @@ jobs:
           python-version: "3.12"
 
       - name: Rebuild data from fab-cube
-        run: python3 scripts/build_data.py
+        run: |
+          pip install pillow   # for new hero portraits
+          python3 scripts/build_data.py
 
       # Does nothing if bans.json is unchanged; otherwise opens or updates one PR.
       - name: Open pull request
@@ -37,6 +39,6 @@ jobs:
           commit-message: Update ban data from fab-cube
           title: Update ban data from fab-cube
           body: |
-            Automated rebuild of `data/bans.json` from the fab-cube database.
+            Automated rebuild of `data/bans.json` (and any new hero portraits) from the fab-cube database.
             Check the diff against the latest official announcement before merging.
             If fab-cube now includes rows from `data/overrides.tsv`, you can delete them there.
